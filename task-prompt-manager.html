@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>任務提示詞管理介面 Task Prompt Management</title>
+<meta name="author" content="Joseph Jiang">
+<meta name="creator" content="ActuaViz Co., Ltd.">
+<meta name="copyright" content="© 2026 ActuaViz Co., Ltd. All rights reserved.">
 <style>
   :root{
     --bg:#f4f6f9; --card:#ffffff; --ink:#1d2533; --muted:#6b7587; --line:#e2e6ee;
@@ -116,6 +119,19 @@
     padding:9px 18px;border-radius:8px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-size:13.5px}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* tasks.json 連結狀態 */
+  .filechip{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:default;white-space:nowrap}
+  .filechip.synced{color:#1f7a44;border-color:#b9e3c8;background:var(--done-bg)}
+  .filechip.saving{color:#b8620b;border-color:#f3d3ad;background:var(--await-bg)}
+  .filechip.none,.filechip.needPermission{color:#b8620b;border-color:#f3d3ad;background:var(--await-bg);cursor:pointer}
+  .filechip.error,.filechip.unsupported{color:var(--danger);border-color:#efc2c2;background:#fdf0f0}
+  .outputs{margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;background:#fafbfd}
+  .outputs .lbl{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:4px}
+  .outputs a{display:block;font-family:var(--mono);font-size:12.5px;color:var(--brand-2);text-decoration:none;word-break:break-all}
+  .outputs a:hover{text-decoration:underline}
+  footer.site{margin-top:40px;padding:18px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+  footer.site img{height:22px}
+
   @media (max-width:900px){
     .summary{grid-template-columns:repeat(3,1fr)} .progress{grid-column:1/-1}
     .grid{grid-template-columns:1fr} .tdesc-inline{display:none}
@@ -133,6 +149,9 @@
     <div class="title-row">
       <h1>任務提示詞管理介面<small>Task Prompt Management Interface</small></h1>
       <span class="spacer"></span>
+      <span class="filechip none" id="fileChip">📄 尚未連結 tasks.json</span>
+      <button class="btn" id="btnConnect" title="連結 repo 中的 tasks.json，之後自動讀寫">📂 連結 tasks.json</button>
+      <button class="btn" id="btnReload" title="重新讀取 tasks.json（git pull 之後）">🔄 重新載入</button>
       <button class="btn primary" id="btnAdd">＋ 新增任務</button>
       <button class="btn" id="btnExport" title="匯出所有任務與結果為 JSON">⬇ 匯出</button>
       <button class="btn" id="btnImport" title="從 JSON 匯入">⬆ 匯入</button>
@@ -188,6 +207,13 @@
   </div>
 </div>
 
+<div class="wrap" style="padding-top:0;padding-bottom:20px">
+  <footer class="site">
+    <img src="https://www.actuaviz.com/ActuaViz.svg" alt="ActuaViz" onerror="this.style.display='none'">
+    <span>© 2026 ActuaViz Co., Ltd. All rights reserved. · Author: Joseph Jiang</span>
+  </footer>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -222,6 +248,7 @@
       name: t.name || "未命名任務", desc: t.desc || "", prompt: t.prompt || "",
       info: t.info || "", fields: t.fields || "", format: t.format || "",
       result: t.result || "", status: t.status || "pending",
+      outputs: Array.isArray(t.outputs) ? t.outputs.filter(Boolean) : [],
       createdAt: t.createdAt || now(), copiedAt: t.copiedAt || null,
       completedAt: t.completedAt || null, updatedAt: t.updatedAt || now()
     };
@@ -236,7 +263,118 @@
   }
   function save(){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(tasks)); }
-    catch(e){ toast("⚠ 瀏覽器無法儲存，請使用「匯出」備份"); }
+    catch(e){ if (!fileHandle) toast("⚠ 瀏覽器無法儲存，請使用「匯出」備份"); }
+    scheduleWrite();
+  }
+
+  /* ---------- tasks.json（File System Access API）---------- */
+  const FS_OK = "showOpenFilePicker" in window;
+  let fileHandle = null, pendingHandle = null, lastModified = 0, writeTimer = null;
+
+  function idb(){
+    return new Promise((res, rej) => {
+      const r = indexedDB.open("taskPromptManager", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+  }
+  async function kvGet(k){
+    try { const db = await idb();
+      return await new Promise(res => { const q = db.transaction("kv").objectStore("kv").get(k);
+        q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); });
+    } catch(e){ return null; }
+  }
+  async function kvSet(k, v){
+    try { const db = await idb(); db.transaction("kv","readwrite").objectStore("kv").put(v, k); } catch(e){}
+  }
+
+  function setFileState(state, extra){
+    const chip = document.getElementById("fileChip"); if (!chip) return;
+    const name = (fileHandle || pendingHandle)?.name || "tasks.json";
+    const label = {
+      unsupported: "⚠ 此瀏覽器無法直接存取檔案（請用 Edge / Chrome）",
+      none: "📄 尚未連結 tasks.json",
+      needPermission: `🔓 點此重新授權 ${name}`,
+      saving: `💾 儲存中… ${name}`,
+      synced: `✓ ${name} 已同步 ${fmt(new Date().toISOString()).slice(11)}`,
+      error: `⚠ ${name} 讀寫失敗${extra ? "：" + extra : ""}`
+    }[state];
+    chip.className = "filechip " + state; chip.textContent = label; chip.dataset.state = state;
+  }
+  function parseData(text){
+    if (!text.trim()) return [];
+    const d = JSON.parse(text);
+    const arr = Array.isArray(d) ? d : d.tasks;
+    if (!Array.isArray(arr)) throw new Error("找不到 tasks 陣列");
+    return arr.map(makeTask);
+  }
+  const serialize = () => JSON.stringify({ version: 1, updatedAt: now(), tasks }, null, 2) + "\n";
+
+  async function readFromFile(silent){
+    const f = await fileHandle.getFile();
+    const fromFile = parseData(await f.text());
+    lastModified = f.lastModified;
+    // 首次連結：檔案是空的、瀏覽器裡有任務 → 移轉進 tasks.json
+    if (!fromFile.length && tasks.length) {
+      await writeToFile();
+      toast(`已將瀏覽器中的 ${tasks.length} 項任務寫入 ${fileHandle.name}`);
+      render(); return;
+    }
+    tasks = fromFile;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(tasks)); } catch(e){}
+    setFileState("synced"); render();
+    if (!silent) toast(`已載入 ${fileHandle.name}（${tasks.length} 項任務）`);
+  }
+  async function writeToFile(){
+    if (!fileHandle) return;
+    try {
+      const w = await fileHandle.createWritable();
+      await w.write(serialize()); await w.close();
+      lastModified = (await fileHandle.getFile()).lastModified;
+      setFileState("synced");
+    } catch(e){ setFileState("error", e.message); toast("⚠ 寫入 tasks.json 失敗：" + e.message); }
+  }
+  function scheduleWrite(){
+    if (!fileHandle) return;
+    setFileState("saving"); clearTimeout(writeTimer); writeTimer = setTimeout(writeToFile, 300);
+  }
+  async function connectFile(){
+    if (!FS_OK) { toast("⚠ 此瀏覽器不支援直接存取檔案，請改用 Edge 或 Chrome"); return; }
+    try {
+      const [h] = await window.showOpenFilePicker({ multiple:false,
+        types:[{ description:"tasks.json", accept:{ "application/json":[".json"] } }] });
+      if (await h.requestPermission({ mode:"readwrite" }) !== "granted") { toast("⚠ 需要讀寫權限"); return; }
+      fileHandle = h; pendingHandle = null; await kvSet("fileHandle", h);
+      await readFromFile();
+    } catch(e){ if (e.name !== "AbortError") { setFileState("error", e.message); toast("⚠ 連結失敗：" + e.message); } }
+  }
+  async function regrant(){
+    if (!pendingHandle) return connectFile();
+    try {
+      if (await pendingHandle.requestPermission({ mode:"readwrite" }) !== "granted") return;
+      fileHandle = pendingHandle; pendingHandle = null; await readFromFile();
+    } catch(e){ setFileState("error", e.message); }
+  }
+  async function initFile(){
+    if (!FS_OK) { setFileState("unsupported"); return; }
+    const h = await kvGet("fileHandle");
+    if (!h) { setFileState("none"); return; }
+    try {
+      if (await h.queryPermission({ mode:"readwrite" }) === "granted") { fileHandle = h; await readFromFile(true); }
+      else { pendingHandle = h; setFileState("needPermission"); }
+    } catch(e){ pendingHandle = h; setFileState("error", e.message); }
+  }
+  async function reloadFile(auto){
+    if (!fileHandle) { if (!auto) (pendingHandle ? regrant() : connectFile()); return; }
+    try {
+      const f = await fileHandle.getFile();
+      if (auto && f.lastModified <= lastModified) return;
+      if (document.querySelector('.dirty:not([hidden])') || document.getElementById("modalBg").classList.contains("show")) {
+        toast("⚠ tasks.json 已有新版本，請先儲存編輯中的內容，再按「🔄 重新載入」"); return;
+      }
+      await readFromFile(true);
+      toast(auto ? "偵測到 tasks.json 更新（git pull），已重新載入" : "已重新載入 tasks.json");
+    } catch(e){ setFileState("error", e.message); }
   }
   const nextNo = () => tasks.reduce((m,t)=>Math.max(m,t.no||0),0)+1;
   const getTask = id => tasks.find(t=>t.id===id);
@@ -332,6 +470,7 @@
               </div>
               <div class="block-b">
                 <textarea class="result" data-role="result" placeholder="貼上 AI 執行後回傳的結果…" spellcheck="false">${esc(t.result)}</textarea>
+                ${t.outputs.length ? `<div class="outputs"><div class="lbl">📎 產出檔案 Output Files（${t.outputs.length}）</div>${t.outputs.map(p => `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a>`).join("")}</div>` : ""}
                 <div class="row" style="margin-top:8px">
                   <button class="btn sm success" data-act="saveResult">✔ 儲存結果並完成</button>
                   <button class="btn sm" data-act="copyResult">📋 複製結果</button>
@@ -378,7 +517,7 @@
     let html = "";
     if (!list.length) html = tasks.length
       ? `<div class="empty">沒有符合條件的任務</div>`
-      : `<div class="empty">尚無任務<br><button class="btn primary" style="margin-top:10px" onclick="document.getElementById('btnAdd').click()">＋ 新增第一個任務</button></div>`;
+      : `<div class="empty">尚無任務。請先「📂 連結 tasks.json」，或新增任務<br><button class="btn primary" style="margin-top:10px" onclick="document.getElementById('btnAdd').click()">＋ 新增第一個任務</button></div>`;
     if (open.length) html += `<div class="section-label">未完成任務（${open.length}）</div>` + open.map(taskHTML).join("");
     if (done.length) html += `<div class="section-label">已完成任務（${done.length}）</div>` + done.map(taskHTML).join("");
     $("list").innerHTML = html;
@@ -575,7 +714,16 @@
     r.readAsText(f, "utf-8");
   };
 
-  load(); render();
+  $("btnConnect").onclick = connectFile;
+  $("btnReload").onclick = () => reloadFile(false);
+  $("fileChip").onclick = () => {
+    const st = $("fileChip").dataset.state;
+    if (st === "needPermission") regrant(); else if (st === "none") connectFile();
+  };
+  window.addEventListener("focus", () => reloadFile(true));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) reloadFile(true); });
+
+  load(); render(); initFile();
 })();
 </script>
 </body>

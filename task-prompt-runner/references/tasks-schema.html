@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tasks.json Schema</title>
+<meta name="author" content="Joseph Jiang">
+<meta name="creator" content="ActuaViz Co., Ltd.">
+<meta name="copyright" content="© 2026 ActuaViz Co., Ltd. All rights reserved.">
+<style>
+body{margin:0;background:#f4f6f9;color:#1d2533;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
+main{max-width:920px;margin:0 auto;padding:32px 24px;background:#fff;min-height:100vh;box-shadow:0 0 0 1px #e2e6ee}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#1f4e8c;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+h1{font-size:26px;border-bottom:2px solid #1f4e8c;padding-bottom:8px} h2{font-size:20px;margin-top:32px;color:#1f4e8c} h3{font-size:16px;margin-top:24px}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:13px;background:#f1f3f6;padding:1px 5px;border-radius:4px}
+pre{background:#1d2533;color:#e8edf5;padding:14px 16px;border-radius:8px;overflow:auto} pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px} th,td{border:1px solid #e2e6ee;padding:6px 10px;text-align:left;vertical-align:top} th{background:#f8f9fb}
+blockquote{border-left:4px solid #2f6fbf;margin:0;padding:4px 14px;color:#4a5568;background:#f8f9fb}
+.meta{color:#6b7587;font-size:13px;background:#f8f9fb;border:1px solid #e2e6ee;border-radius:8px;padding:8px 12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e2e6ee;display:flex;align-items:center;gap:10px;color:#6b7587;font-size:12px} footer img{height:20px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">REFERENCE</span>
+
+<h1>tasks.json Schema</h1>
+<p><code>tasks.json</code> 位於 repo 根目錄，是 <code>task-prompt-manager.html</code> 與 <code>task-prompt-runner</code> skill 共用的唯一資料來源。</p>
+<h2>檔案格式</h2>
+<ul>
+<li>UTF-8、2 空格縮排、檔尾換行（方便 <code>git diff</code>）。</li>
+<li>頂層物件：</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;updatedAt&quot;: &quot;2026-12-13T10:30:00.000Z&quot;,
+  &quot;tasks&quot;: [ /* Task 物件 */ ]
+}
+</code></pre>
+<h2>Task 物件</h2>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>型態</th>
+<th>必填</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>✅</td>
+<td>唯一識別碼，由 HTML 產生（例如 <code>tm4k2p9x1a2b</code>），不可修改</td>
+</tr>
+<tr>
+<td><code>no</code></td>
+<td>number</td>
+<td>✅</td>
+<td>任務編號，顯示為 <code>#01</code>；不可重新編號</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>✅</td>
+<td>任務名稱</td>
+</tr>
+<tr>
+<td><code>desc</code></td>
+<td>string</td>
+<td></td>
+<td>任務說明</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>string</td>
+<td>✅</td>
+<td>完整提示詞</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>string</td>
+<td></td>
+<td>預期回傳：必要資訊 Required Info</td>
+</tr>
+<tr>
+<td><code>fields</code></td>
+<td>string</td>
+<td></td>
+<td>預期回傳：資料欄位 Data Fields（常用 <code>｜</code> 分隔）</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>string</td>
+<td></td>
+<td>預期回傳：輸出格式 Output Format</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>string</td>
+<td></td>
+<td>任務結果回傳內容（Markdown）</td>
+</tr>
+<tr>
+<td><code>outputs</code></td>
+<td>string[]</td>
+<td></td>
+<td>產出檔案的 repo 相對路徑，例如 <code>outputs/03-early-warning-rules/rules.md</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td>✅</td>
+<td><code>pending</code>（⚪ 未執行）、<code>awaiting</code>（🟠 待回傳）、<code>completed</code>（🟢 已完成）</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td>string | null</td>
+<td></td>
+<td>建立時間，ISO-8601 UTC（<code>...Z</code>）</td>
+</tr>
+<tr>
+<td><code>copiedAt</code></td>
+<td>string | null</td>
+<td></td>
+<td>首次複製提示詞或開始執行的時間</td>
+</tr>
+<tr>
+<td><code>completedAt</code></td>
+<td>string | null</td>
+<td></td>
+<td>完成時間；非 completed 時為 <code>null</code></td>
+</tr>
+<tr>
+<td><code>updatedAt</code></td>
+<td>string</td>
+<td></td>
+<td>最後更新時間</td>
+</tr>
+</tbody>
+</table>
+<h2>狀態規則</h2>
+<table>
+<thead>
+<tr>
+<th>動作</th>
+<th>狀態變化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新增任務</td>
+<td>→ <code>pending</code></td>
+</tr>
+<tr>
+<td>複製提示詞／<code>tasks_tool.py start</code></td>
+<td><code>pending</code> → <code>awaiting</code></td>
+</tr>
+<tr>
+<td>儲存結果／<code>tasks_tool.py complete</code></td>
+<td>→ <code>completed</code>（<code>result</code> 不可為空）</td>
+</tr>
+<tr>
+<td>執行失敗／<code>tasks_tool.py fail</code></td>
+<td>→ <code>awaiting</code>，失敗原因附加在 <code>result</code></td>
+</tr>
+<tr>
+<td>清除結果</td>
+<td><code>completed</code> → <code>awaiting</code></td>
+</tr>
+</tbody>
+</table>
+<h2>HTML 排序與顯示</h2>
+<ul>
+<li>未完成任務置頂（<code>awaiting</code> 在前，再來 <code>pending</code>，依 <code>no</code> 排序）。</li>
+<li>已完成任務置底、預設收合，依 <code>completedAt</code> 由新到舊。</li>
+<li><code>outputs</code> 會在結果區塊下方顯示為可點擊的相對連結。</li>
+</ul>
+<footer>
+  <img src="https://www.actuaviz.com/ActuaViz.svg" alt="ActuaViz" onerror="this.style.display='none'">
+  <span>© 2026 ActuaViz Co., Ltd. All rights reserved. · Author: Joseph Jiang</span>
+</footer>
+</main>
+</body>
+</html>

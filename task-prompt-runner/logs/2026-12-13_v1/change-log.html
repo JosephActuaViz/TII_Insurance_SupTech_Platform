@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Log: v1 (2026-12-13)</title>
+<meta name="author" content="Joseph Jiang">
+<meta name="creator" content="ActuaViz Co., Ltd.">
+<meta name="copyright" content="© 2026 ActuaViz Co., Ltd. All rights reserved.">
+<style>
+body{margin:0;background:#f4f6f9;color:#1d2533;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
+main{max-width:920px;margin:0 auto;padding:32px 24px;background:#fff;min-height:100vh;box-shadow:0 0 0 1px #e2e6ee}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#1f4e8c;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+h1{font-size:26px;border-bottom:2px solid #1f4e8c;padding-bottom:8px} h2{font-size:20px;margin-top:32px;color:#1f4e8c} h3{font-size:16px;margin-top:24px}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:13px;background:#f1f3f6;padding:1px 5px;border-radius:4px}
+pre{background:#1d2533;color:#e8edf5;padding:14px 16px;border-radius:8px;overflow:auto} pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px} th,td{border:1px solid #e2e6ee;padding:6px 10px;text-align:left;vertical-align:top} th{background:#f8f9fb}
+blockquote{border-left:4px solid #2f6fbf;margin:0;padding:4px 14px;color:#4a5568;background:#f8f9fb}
+.meta{color:#6b7587;font-size:13px;background:#f8f9fb;border:1px solid #e2e6ee;border-radius:8px;padding:8px 12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e2e6ee;display:flex;align-items:center;gap:10px;color:#6b7587;font-size:12px} footer img{height:20px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CHANGE-LOG</span>
+
+<h1>Change Log: v1 (2026-12-13)</h1>
+<h2>What changed</h2>
+<ul>
+<li>在 repo 根目錄建立 <code>task-prompt-runner/</code> skill：<code>SKILL.md</code>、<code>SKILL.html</code>。</li>
+<li>新增 <code>scripts/tasks_tool.py</code>：<code>list</code>、<code>show</code>、<code>start</code>、<code>complete</code>、<code>fail</code>、<code>validate</code>。</li>
+<li>新增 <code>references/tasks-schema.md</code>：<code>tasks.json</code> 欄位與狀態規則。</li>
+<li><code>task-prompt-manager.html</code> 改為以 repo 根目錄的 <code>tasks.json</code> 為資料來源（File System Access API），視窗取得焦點時自動偵測並重新載入；新增產出檔案 <code>outputs</code> 連結顯示。</li>
+</ul>
+<h2>Why it changed</h2>
+<p>原本任務只存在瀏覽器 localStorage，AI 無法讀取或寫回。改以 <code>tasks.json</code> 作為唯一資料來源後，人在 HTML 編輯、AI 透過 git 同步執行並寫回結果，形成完整循環。</p>
+<h2>Impact</h2>
+<ul>
+<li>使用者需在 Edge / Chrome 中按一次「📂 連結 tasks.json」並授權讀寫；之後重新開啟頁面時可能需再點一次授權。</li>
+<li>首次連結時，若 <code>tasks.json</code> 為空而瀏覽器已有任務，會自動移轉進 <code>tasks.json</code>。</li>
+</ul>
+<h2>Migration notes</h2>
+<ul>
+<li>無既有版本，不需移轉。</li>
+</ul>
+<footer>
+  <img src="https://www.actuaviz.com/ActuaViz.svg" alt="ActuaViz" onerror="this.style.display='none'">
+  <span>© 2026 ActuaViz Co., Ltd. All rights reserved. · Author: Joseph Jiang</span>
+</footer>
+</main>
+</body>
+</html>
