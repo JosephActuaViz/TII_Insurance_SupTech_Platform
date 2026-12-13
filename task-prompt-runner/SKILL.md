@@ -24,8 +24,8 @@ task-prompt-manager.html  ⇄  tasks.json  ⇄  本 skill（tasks_tool.py）
        (人編輯任務)          (唯一資料來源)        (AI 執行並寫回)
 ```
 
-- 任務的唯一資料來源是 repo 根目錄的 **`tasks.json`**。HTML 只是它的編輯介面（透過「📂 連結 tasks.json」直接讀寫）。
-- **不要修改 `task-prompt-manager.html` 來更新任務**；「更新 HTML」= 更新 `tasks.json`。HTML 在視窗取得焦點時會偵測檔案變動並自動重新載入。
+- 任務的唯一資料來源是 repo 根目錄的 **`tasks.json`**。HTML 只是它的編輯介面（點兩下 repo 根目錄的 `open-task-manager.bat` 開啟即自動連結讀寫；備援：以 file:// 開啟時按「📂 連結 tasks.json」）。
+- **不要修改 `task-prompt-manager.html` 來更新任務**；「更新 HTML」= 更新 `tasks.json`。HTML 每 5 秒及視窗取得焦點時會偵測檔案變動並自動重新載入。
 - 欄位定義見 `references/tasks-schema.md`。所有讀寫一律用 `scripts/tasks_tool.py`，不要手改 JSON，避免格式錯誤或時間戳記不一致。
 
 ## 工作流程 (Workflow)
@@ -41,7 +41,7 @@ git pull --rebase --autostash
 ```
 
 - `git pull --rebase` 遇到衝突：停止，回報衝突檔案，請使用者決定（`git rebase --continue` / `git rebase --abort`）。
-- `tasks.json` 不存在：停止，請使用者先在 HTML 按「📂 連結 tasks.json」建立任務並執行 `git-push.bat`。
+- `tasks.json` 不存在：停止，請使用者先以 `open-task-manager.bat` 開啟 HTML 建立任務並執行 `git-push.bat`。
 
 ### Step 2 — 讀取任務 (Read Tasks)
 

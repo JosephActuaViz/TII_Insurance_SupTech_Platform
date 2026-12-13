@@ -263,13 +263,57 @@
   }
   function save(){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(tasks)); }
-    catch(e){ if (!fileHandle) toast("⚠ 瀏覽器無法儲存，請使用「匯出」備份"); }
+    catch(e){ if (!fileHandle && !serverMode) toast("⚠ 瀏覽器無法儲存，請使用「匯出」備份"); }
     scheduleWrite();
   }
 
   /* ---------- tasks.json（File System Access API）---------- */
   const FS_OK = "showOpenFilePicker" in window;
   let fileHandle = null, pendingHandle = null, lastModified = 0, writeTimer = null;
+
+  /* ---------- 自動連結模式 Auto-link（由 open-task-manager.bat 啟動本機 server）----------
+     頁面若由 task_manager_server.py 提供（http://127.0.0.1），直接透過 /api/tasks 讀寫 repo 的 tasks.json，
+     不需按「連結」或授權。以 file:// 開啟時才退回 File System Access API。 */
+  let serverMode = false, serverMtime = 0, warnedMtime = 0;
+  async function api(method, body){
+    const r = await fetch("/api/tasks", { method, cache:"no-store",
+      headers: body ? { "Content-Type":"application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || ("HTTP " + r.status)); e.status = r.status; throw e; }
+    return j;
+  }
+  async function detectServer(){
+    if (!/^https?:$/.test(location.protocol)) return false;
+    try { const r = await fetch("/api/ping", { cache:"no-store" }); return r.ok && (await r.json()).app === "task-prompt-manager"; }
+    catch(e){ return false; }
+  }
+  async function readFromServer(silent){
+    const j = await api("GET");
+    const fromFile = parseData(JSON.stringify(j.data));
+    serverMtime = j.mtime;
+    // 首次連結：檔案是空的、瀏覽器裡有任務 → 移轉進 tasks.json
+    if (!fromFile.length && tasks.length) {
+      await writeToServer();
+      toast(`已將瀏覽器中的 ${tasks.length} 項任務寫入 tasks.json`);
+      render(); return;
+    }
+    tasks = fromFile;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(tasks)); } catch(e){}
+    setFileState("synced"); render();
+    if (!silent) toast(`已載入 tasks.json（${tasks.length} 項任務）`);
+  }
+  async function writeToServer(){
+    try {
+      const j = await api("PUT", { baseMtime: serverMtime || null, data: { version:1, updatedAt: now(), tasks } });
+      serverMtime = j.mtime; setFileState("synced");
+    } catch(e){
+      if (e.status === 409) {
+        setFileState("error", "檔案已被外部更新");
+        toast("⚠ tasks.json 已被外部更新（git pull / AI 寫回），已重新載入；剛才的修改請再做一次");
+        await readFromServer(true);
+      } else { setFileState("error", e.message); toast("⚠ 寫入 tasks.json 失敗：" + e.message + "（server 視窗是否已關閉？）"); }
+    }
+  }
 
   function idb(){
     return new Promise((res, rej) => {
@@ -290,10 +334,10 @@
 
   function setFileState(state, extra){
     const chip = document.getElementById("fileChip"); if (!chip) return;
-    const name = (fileHandle || pendingHandle)?.name || "tasks.json";
+    const name = serverMode ? "tasks.json（自動連結）" : (fileHandle || pendingHandle)?.name || "tasks.json";
     const label = {
       unsupported: "⚠ 此瀏覽器無法直接存取檔案（請用 Edge / Chrome）",
-      none: "📄 尚未連結 tasks.json",
+      none: "📄 尚未連結 tasks.json（建議用 open-task-manager.bat 開啟，可自動連結）",
       needPermission: `🔓 點此重新授權 ${name}`,
       saving: `💾 儲存中… ${name}`,
       synced: `✓ ${name} 已同步 ${fmt(new Date().toISOString()).slice(11)}`,
@@ -335,6 +379,7 @@
     } catch(e){ setFileState("error", e.message); toast("⚠ 寫入 tasks.json 失敗：" + e.message); }
   }
   function scheduleWrite(){
+    if (serverMode) { setFileState("saving"); clearTimeout(writeTimer); writeTimer = setTimeout(writeToServer, 300); return; }
     if (!fileHandle) return;
     setFileState("saving"); clearTimeout(writeTimer); writeTimer = setTimeout(writeToFile, 300);
   }
@@ -356,6 +401,14 @@
     } catch(e){ setFileState("error", e.message); }
   }
   async function initFile(){
+    if (await detectServer()) {
+      serverMode = true;
+      const b = document.getElementById("btnConnect"); if (b) b.style.display = "none";
+      try { await readFromServer(true); } catch(e){ setFileState("error", e.message); }
+      // AI / git pull 寫回 tasks.json 時自動更新（頁面可見時每 5 秒檢查一次）
+      setInterval(() => { if (!document.hidden) reloadFile(true); }, 5000);
+      return;
+    }
     if (!FS_OK) { setFileState("unsupported"); return; }
     const h = await kvGet("fileHandle");
     if (!h) { setFileState("none"); return; }
@@ -365,6 +418,19 @@
     } catch(e){ pendingHandle = h; setFileState("error", e.message); }
   }
   async function reloadFile(auto){
+    if (serverMode) {
+      try {
+        const j = await api("GET");
+        if (auto && j.mtime <= serverMtime) return;
+        if (auto && (document.querySelector('.dirty:not([hidden])') || document.getElementById("modalBg").classList.contains("show"))) {
+          if (warnedMtime !== j.mtime) { warnedMtime = j.mtime; toast("⚠ tasks.json 已有新版本，請先儲存編輯中的內容，再按「🔄 重新載入」"); }
+          return;
+        }
+        await readFromServer(true);
+        toast(auto ? "偵測到 tasks.json 更新，已重新載入" : "已重新載入 tasks.json");
+      } catch(e){ setFileState("error", e.message); }
+      return;
+    }
     if (!fileHandle) { if (!auto) (pendingHandle ? regrant() : connectFile()); return; }
     try {
       const f = await fileHandle.getFile();

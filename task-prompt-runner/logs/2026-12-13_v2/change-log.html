@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Log: v2 (2026-12-13)</title>
+<meta name="author" content="Joseph Jiang">
+<meta name="creator" content="ActuaViz Co., Ltd.">
+<meta name="copyright" content="© 2026 ActuaViz Co., Ltd. All rights reserved.">
+<style>
+body{margin:0;background:#f4f6f9;color:#1d2533;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.7}
+main{max-width:920px;margin:0 auto;padding:32px 24px;background:#fff;min-height:100vh;box-shadow:0 0 0 1px #e2e6ee}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#1f4e8c;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+h1{font-size:26px;border-bottom:2px solid #1f4e8c;padding-bottom:8px} h2{font-size:20px;margin-top:32px;color:#1f4e8c} h3{font-size:16px;margin-top:24px}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:13px;background:#f1f3f6;padding:1px 5px;border-radius:4px}
+pre{background:#1d2533;color:#e8edf5;padding:14px 16px;border-radius:8px;overflow:auto} pre code{background:none;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px} th,td{border:1px solid #e2e6ee;padding:6px 10px;text-align:left;vertical-align:top} th{background:#f8f9fb}
+blockquote{border-left:4px solid #2f6fbf;margin:0;padding:4px 14px;color:#4a5568;background:#f8f9fb}
+.meta{color:#6b7587;font-size:13px;background:#f8f9fb;border:1px solid #e2e6ee;border-radius:8px;padding:8px 12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid #e2e6ee;display:flex;align-items:center;gap:10px;color:#6b7587;font-size:12px} footer img{height:20px}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">CHANGE-LOG</span>
+<h1>Change Log: v2 (2026-12-13)</h1>
+<h2>What changed</h2>
+<ul>
+<li>新增 repo 根目錄 <code>task_manager_server.py</code>：Python 標準函式庫本機 server（僅 <code>127.0.0.1</code>），提供頁面並以 <code>GET/PUT /api/tasks</code> 讀寫 <code>tasks.json</code>（atomic write、外部變動以 409 衝突偵測、擋其他網站的跨站寫入）。</li>
+<li>新增 <code>open-task-manager.bat</code>：點兩下即啟動 server 並自動開啟 <code>task-prompt-manager.html</code>；server 已在執行時只開頁面。</li>
+<li><code>task-prompt-manager.html</code>：偵測到由 server 提供時進入「自動連結」模式，直接讀寫 <code>tasks.json</code>，隱藏「📂 連結」按鈕，每 5 秒與視窗取得焦點時自動重新載入。以 file:// 開啟時仍沿用 File System Access API。</li>
+</ul>
+<h2>Why it changed</h2>
+<p>瀏覽器安全機制不允許網頁在未經使用者操作下自動存取本機檔案，導致任務只存進 localStorage、沒寫入 <code>tasks.json</code>。改由本機 server 代為讀寫，即可不用每次手動連結與授權。</p>
+<h2>Impact</h2>
+<ul>
+<li>之後請用 <code>open-task-manager.bat</code> 開啟頁面，使用期間保持 server 視窗開著。</li>
+<li>第一次以新方式開啟時，若 <code>tasks.json</code> 為空而瀏覽器已有任務，會自動移轉進 <code>tasks.json</code>（同一個網址來源才看得到舊的 localStorage；見 Migration notes）。</li>
+</ul>
+<h2>Migration notes</h2>
+<ul>
+<li>localStorage 依網址來源分開保存：先前以 file:// 開啟時存在瀏覽器的任務，在 <code>http://127.0.0.1:8765</code> 看不到。請先用舊方式開啟頁面按「⬇ 匯出」，再到新頁面按「⬆ 匯入」；或在舊頁面按「📂 連結 tasks.json」寫入檔案。</li>
+</ul>
+<footer>
+  <img src="https://www.actuaviz.com/ActuaViz.svg" alt="ActuaViz" onerror="this.style.display='none'">
+  <span>© 2026 ActuaViz Co., Ltd. All rights reserved. · Author: Joseph Jiang</span>
+</footer>
+</main>
+</body>
+</html>

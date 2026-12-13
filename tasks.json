@@ -1,5 +1,23 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T10:30:00.000Z",
-  "tasks": []
+  "updatedAt": "2026-12-13T10:51:11.330Z",
+  "tasks": [
+    {
+      "id": "tmxlptp4ztjt6",
+      "no": 1,
+      "name": "小額終身壽險費率表的PDF檔案",
+      "desc": "小額終身壽險費率表的PDF檔案",
+      "prompt": "檢查POC中，小額終身壽險，有原本的費率表來源，應該是pdf\n我想要用tii_code做檔案名稱，把每一個小額終身壽險的pdf捉下來",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-13T10:43:12.899Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-13T10:43:12.899Z"
+    }
+  ]
 }
