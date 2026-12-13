@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T10:51:11.330Z",
+  "updatedAt": "2026-12-13T11:21:17.215Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -11,13 +11,17 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "pending",
-      "outputs": [],
+      "result": "POC 裡的小額終身壽險原始費率表 PDF 已經內嵌在 `POC/data/tii_review.db.js`（SQLite `SWL_PREMIUM_FORM` 表），不需要上網下載。已全部匯出 **236 份**，以 `tii_code` 命名，涵蓋 17 家保險公司（含各次部分變更版本）。\n\n| 項目 | 內容 |\n|---|---|\n| 存放位置 | `outputs/01-swl-premium-rate-pdfs/pdfs/<tii_code>.pdf` |\n| 數量 | 236 份，與 `SWL_SOURCE` 的商品一一對應，無缺漏、無重複 |\n| 檢查 | 每份皆為有效 PDF，可正常開啟 |\n| 對照表 | `index.csv`：tii_code、公司代號、商品名稱、版次、銷售日、停售日、原始檔名 |\n| 說明 | `README.md`：來源、命名規則、各公司份數 |\n\n- 原始檔名為 `<tii_code>-C.pdf`，依任務要求改為 `<tii_code>.pdf`；PDF 內容未做任何修改。\n- 236 份中有 42 份在資料庫中沒有停售日（`close_date` 為空）。\n\n產出檔案：`outputs/01-swl-premium-rate-pdfs/README.md`、`index.csv`、`pdfs/`（236 個 PDF）\n",
+      "status": "completed",
+      "outputs": [
+        "outputs/01-swl-premium-rate-pdfs/README.md",
+        "outputs/01-swl-premium-rate-pdfs/index.csv",
+        "outputs/01-swl-premium-rate-pdfs/pdfs"
+      ],
       "createdAt": "2026-12-13T10:43:12.899Z",
-      "copiedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-13T10:43:12.899Z"
+      "copiedAt": "2026-12-13T11:21:08.645Z",
+      "completedAt": "2026-12-13T11:21:17.215Z",
+      "updatedAt": "2026-12-13T11:21:17.215Z"
     }
   ]
 }
