@@ -1,11 +1,11 @@
 ---
 name: task-prompt-runner
-description: 執行 task-prompt-manager.html 裡的任務：先 push 同步，讀取 tasks.json 中未完成的任務，依提示詞執行並產生檔案，把結果與產出檔寫回 tasks.json（HTML 會自動顯示），最後 commit、push 並 pull。當使用者說「執行任務」、「跑 HTML 任務」、「run tasks」、「處理任務清單」、「做 task-prompt-manager 的任務」或要求依 tasks.json 執行提示詞時使用。
+description: 執行 task-prompt-manager.html 裡的任務：先 pull 從遠端下載最新任務，讀取 tasks.json 中未完成的任務，依提示詞執行並產生檔案，把結果與產出檔寫回 tasks.json（HTML 會自動顯示），最後 commit 並 push 回推結果。當使用者說「執行任務」、「跑 HTML 任務」、「run tasks」、「處理任務清單」、「做 task-prompt-manager 的任務」或要求依 tasks.json 執行提示詞時使用。
 ---
 
 # task-prompt-runner
 
-依 `task-prompt-manager.html` 的任務清單，自動完成「push → 讀任務 → 執行並產生檔案 → 更新任務 → push → pull」的整個循環。
+依 `task-prompt-manager.html` 的任務清單，自動完成「pull 下載任務 → 讀任務 → 執行並產生檔案 → 更新任務 → push 回推結果」的整個循環。
 
 ## Skill Profile
 
@@ -32,20 +32,16 @@ task-prompt-manager.html  ⇄  tasks.json  ⇄  本 skill（tasks_tool.py）
 
 以下指令都在 **repo 根目錄** 執行。`TOOL` 代表 `python task-prompt-runner/scripts/tasks_tool.py`。任何一步失敗就停下來，向使用者回報錯誤訊息與建議處理方式，不要硬跑下一步。
 
-### Step 1 — Push（先同步上去）
+### Step 1 — Pull（從遠端下載任務）
 
-把使用者在 HTML 編輯好的任務推上 GitHub，並確保本機是最新狀態：
+使用者在自己的電腦用 HTML 編輯任務後，會用 `git-push.bat` 推上 GitHub。先把最新的任務拉下來：
 
 ```bash
-git add -A
-git diff --cached --quiet || git commit -m "tasks: snapshot before run YYYY-MM-DD HH:mm"
 git pull --rebase --autostash
-git push
 ```
 
-- 時間用台北時間 (UTC+8)。
 - `git pull --rebase` 遇到衝突：停止，回報衝突檔案，請使用者決定（`git rebase --continue` / `git rebase --abort`）。
-- `tasks.json` 不存在：停止，請使用者先在 HTML 按「📂 連結 tasks.json」或從 repo 取得該檔。
+- `tasks.json` 不存在：停止，請使用者先在 HTML 按「📂 連結 tasks.json」建立任務並執行 `git-push.bat`。
 
 ### Step 2 — 讀取任務 (Read Tasks)
 
@@ -55,7 +51,7 @@ TOOL list --status pending,awaiting
 
 - 預設執行所有**未完成**任務（`pending`、`awaiting`），依編號 `no` 由小到大。
 - 使用者指定編號時（例如「只跑 #02、#05」），只執行指定的任務。
-- 沒有未完成任務：回報「沒有待執行任務」，跳到 Step 6。
+- 沒有未完成任務：回報「沒有待執行任務」並結束，不需要 commit 或 push。
 - 開始前用一句話列出將執行的任務編號與名稱。
 
 ### Step 3 — 執行任務並產生檔案 (Execute)
@@ -92,7 +88,7 @@ TOOL complete <no> --result-file /tmp/result-03.md --output outputs/03-early-war
 
 全部任務處理完後執行 `TOOL validate`，必須顯示 `OK`。
 
-### Step 5 — Commit 與 Push 結果
+### Step 5 — Push（回推結果）
 
 ```bash
 git add -A
@@ -101,16 +97,9 @@ git pull --rebase --autostash
 git push
 ```
 
-commit 訊息列出本次完成的任務編號；若有失敗任務，加上 `, failed #04`。
-
-### Step 6 — Pull（同步回本機）
-
-```bash
-git pull --rebase --autostash
-```
-
-- 若你在使用者的電腦上執行，這一步確認本機與 GitHub 一致即可。
-- 若你在雲端或其他環境執行，最後提醒使用者在本機點兩下 **`git-pull.bat`**，再切回 HTML 頁面，頁面會自動重新載入 `tasks.json`。
+- commit 訊息列出本次完成的任務編號；若有失敗任務，加上 `, failed #04`。時間用台北時間 (UTC+8)。
+- push 前再 `pull --rebase` 一次，避免執行期間使用者又推了新任務而被拒絕；遇到衝突就停止並回報。
+- 若你在雲端或其他環境執行，最後提醒使用者在本機點兩下 **`git-pull.bat`** 取得結果，再切回 HTML 頁面，頁面會自動重新載入 `tasks.json`。
 
 ## 回報 (Final Report)
 
@@ -124,7 +113,7 @@ git pull --rebase --autostash
 
 若目前環境無法直接執行 git（例如只能存取使用者檔案、不能開終端機）：
 
-- Step 1 請使用者點兩下 `git-push.bat`；Step 5–6 請使用者依序點 `git-push.bat`、`git-pull.bat`。
+- Step 1 請使用者點兩下 `git-pull.bat`；Step 5 請使用者點兩下 `git-push.bat`。
 - `tasks_tool.py` 無法執行時，依 `references/tasks-schema.md` 手動更新 `tasks.json`，並維持 2 空格縮排、UTF-8、結尾換行。
 
 ## 注意事項 (Guardrails)

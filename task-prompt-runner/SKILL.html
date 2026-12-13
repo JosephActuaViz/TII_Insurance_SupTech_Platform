@@ -23,9 +23,9 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #e2e6ee;display:fle
 <body>
 <main>
 <span class="tag">SKILL</span>
-<div class="meta"><div><b>name</b>：task-prompt-runner</div><div><b>description</b>：執行 task-prompt-manager.html 裡的任務：先 push 同步，讀取 tasks.json 中未完成的任務，依提示詞執行並產生檔案，把結果與產出檔寫回 tasks.json（HTML 會自動顯示），最後 commit、push 並 pull。當使用者說「執行任務」、「跑 HTML 任務」、「run tasks」、「處理任務清單」、「做 task-prompt-manager 的任務」或要求依 tasks.json 執行提示詞時使用。</div></div>
+<div class="meta"><div><b>name</b>：task-prompt-runner</div><div><b>description</b>：執行 task-prompt-manager.html 裡的任務：先 pull 從遠端下載最新任務，讀取 tasks.json 中未完成的任務，依提示詞執行並產生檔案，把結果與產出檔寫回 tasks.json（HTML 會自動顯示），最後 commit 並 push 回推結果。當使用者說「執行任務」、「跑 HTML 任務」、「run tasks」、「處理任務清單」、「做 task-prompt-manager 的任務」或要求依 tasks.json 執行提示詞時使用。</div></div>
 <h1>task-prompt-runner</h1>
-<p>依 <code>task-prompt-manager.html</code> 的任務清單，自動完成「push → 讀任務 → 執行並產生檔案 → 更新任務 → push → pull」的整個循環。</p>
+<p>依 <code>task-prompt-manager.html</code> 的任務清單，自動完成「pull 下載任務 → 讀任務 → 執行並產生檔案 → 更新任務 → push 回推結果」的整個循環。</p>
 <h2>Skill Profile</h2>
 <table>
 <thead>
@@ -68,17 +68,13 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid #e2e6ee;display:fle
 </ul>
 <h2>工作流程 (Workflow)</h2>
 <p>以下指令都在 <strong>repo 根目錄</strong> 執行。<code>TOOL</code> 代表 <code>python task-prompt-runner/scripts/tasks_tool.py</code>。任何一步失敗就停下來，向使用者回報錯誤訊息與建議處理方式，不要硬跑下一步。</p>
-<h3>Step 1 — Push（先同步上去）</h3>
-<p>把使用者在 HTML 編輯好的任務推上 GitHub，並確保本機是最新狀態：</p>
-<pre><code class="language-bash">git add -A
-git diff --cached --quiet || git commit -m &quot;tasks: snapshot before run YYYY-MM-DD HH:mm&quot;
-git pull --rebase --autostash
-git push
+<h3>Step 1 — Pull（從遠端下載任務）</h3>
+<p>使用者在自己的電腦用 HTML 編輯任務後，會用 <code>git-push.bat</code> 推上 GitHub。先把最新的任務拉下來：</p>
+<pre><code class="language-bash">git pull --rebase --autostash
 </code></pre>
 <ul>
-<li>時間用台北時間 (UTC+8)。</li>
 <li><code>git pull --rebase</code> 遇到衝突：停止，回報衝突檔案，請使用者決定（<code>git rebase --continue</code> / <code>git rebase --abort</code>）。</li>
-<li><code>tasks.json</code> 不存在：停止，請使用者先在 HTML 按「📂 連結 tasks.json」或從 repo 取得該檔。</li>
+<li><code>tasks.json</code> 不存在：停止，請使用者先在 HTML 按「📂 連結 tasks.json」建立任務並執行 <code>git-push.bat</code>。</li>
 </ul>
 <h3>Step 2 — 讀取任務 (Read Tasks)</h3>
 <pre><code class="language-bash">TOOL list --status pending,awaiting
@@ -86,7 +82,7 @@ git push
 <ul>
 <li>預設執行所有<strong>未完成</strong>任務（<code>pending</code>、<code>awaiting</code>），依編號 <code>no</code> 由小到大。</li>
 <li>使用者指定編號時（例如「只跑 #02、#05」），只執行指定的任務。</li>
-<li>沒有未完成任務：回報「沒有待執行任務」，跳到 Step 6。</li>
+<li>沒有未完成任務：回報「沒有待執行任務」並結束，不需要 commit 或 push。</li>
 <li>開始前用一句話列出將執行的任務編號與名稱。</li>
 </ul>
 <h3>Step 3 — 執行任務並產生檔案 (Execute)</h3>
@@ -117,19 +113,16 @@ git push
 </code></pre>
 <p><code>--output</code> 填 repo 相對路徑，可重複；工具會檢查檔案存在，狀態自動改為 🟢 已完成。</p>
 <p>全部任務處理完後執行 <code>TOOL validate</code>，必須顯示 <code>OK</code>。</p>
-<h3>Step 5 — Commit 與 Push 結果</h3>
+<h3>Step 5 — Push（回推結果）</h3>
 <pre><code class="language-bash">git add -A
 git commit -m &quot;tasks: complete #03 #05 (YYYY-MM-DD HH:mm)&quot;
 git pull --rebase --autostash
 git push
 </code></pre>
-<p>commit 訊息列出本次完成的任務編號；若有失敗任務，加上 <code>, failed #04</code>。</p>
-<h3>Step 6 — Pull（同步回本機）</h3>
-<pre><code class="language-bash">git pull --rebase --autostash
-</code></pre>
 <ul>
-<li>若你在使用者的電腦上執行，這一步確認本機與 GitHub 一致即可。</li>
-<li>若你在雲端或其他環境執行，最後提醒使用者在本機點兩下 <strong><code>git-pull.bat</code></strong>，再切回 HTML 頁面，頁面會自動重新載入 <code>tasks.json</code>。</li>
+<li>commit 訊息列出本次完成的任務編號；若有失敗任務，加上 <code>, failed #04</code>。時間用台北時間 (UTC+8)。</li>
+<li>push 前再 <code>pull --rebase</code> 一次，避免執行期間使用者又推了新任務而被拒絕；遇到衝突就停止並回報。</li>
+<li>若你在雲端或其他環境執行，最後提醒使用者在本機點兩下 <strong><code>git-pull.bat</code></strong> 取得結果，再切回 HTML 頁面，頁面會自動重新載入 <code>tasks.json</code>。</li>
 </ul>
 <h2>回報 (Final Report)</h2>
 <p>最後以簡短格式回報：</p>
@@ -141,7 +134,7 @@ git push
 <h2>沒有 shell 時 (No Shell Fallback)</h2>
 <p>若目前環境無法直接執行 git（例如只能存取使用者檔案、不能開終端機）：</p>
 <ul>
-<li>Step 1 請使用者點兩下 <code>git-push.bat</code>；Step 5–6 請使用者依序點 <code>git-push.bat</code>、<code>git-pull.bat</code>。</li>
+<li>Step 1 請使用者點兩下 <code>git-pull.bat</code>；Step 5 請使用者點兩下 <code>git-push.bat</code>。</li>
 <li><code>tasks_tool.py</code> 無法執行時，依 <code>references/tasks-schema.md</code> 手動更新 <code>tasks.json</code>，並維持 2 空格縮排、UTF-8、結尾換行。</li>
 </ul>
 <h2>注意事項 (Guardrails)</h2>
