@@ -1,10 +1,6 @@
 {
   "version": 1,
-<<<<<<< Updated upstream
-  "updatedAt": "2026-12-15T03:12:11.653Z",
-=======
   "updatedAt": "2026-12-15T03:12:28.495Z",
->>>>>>> Stashed changes
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -142,12 +138,8 @@
       ],
       "createdAt": "2026-12-15T02:38:17.141Z",
       "copiedAt": "2026-12-15T02:46:58.850Z",
-<<<<<<< Updated upstream
       "completedAt": "2026-12-15T03:12:11.653Z",
       "updatedAt": "2026-12-15T03:12:11.653Z"
-=======
-      "completedAt": "2026-12-15T02:46:58.883Z",
-      "updatedAt": "2026-12-15T02:46:58.883Z"
     },
     {
       "id": "tmxo4lmiy03ur",
@@ -165,7 +157,6 @@
       "copiedAt": null,
       "completedAt": null,
       "updatedAt": "2026-12-15T03:12:28.181Z"
->>>>>>> Stashed changes
     }
   ]
 }
