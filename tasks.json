@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:30:39.404Z",
+  "updatedAt": "2026-12-15T02:38:21.722Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -115,6 +115,23 @@
       "copiedAt": "2026-12-15T02:30:39.404Z",
       "completedAt": "2026-12-15T02:30:39.404Z",
       "updatedAt": "2026-12-15T02:30:39.404Z"
+    },
+    {
+      "id": "tmxo3ds1hy8lk",
+      "no": 6,
+      "name": "做出比較分析報告",
+      "desc": "",
+      "prompt": "針對任務4，為了要說明解析文件的複雜度，要做出有比較報告，說明不同的pdf需要不同的程式碼拆解，模擬各種保險公司的資料解析流程，產生一份報告。\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T02:38:17.141Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T02:38:21.421Z"
     }
   ]
 }
