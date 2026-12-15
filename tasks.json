@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:38:21.722Z",
+  "updatedAt": "2026-12-15T02:46:58.883Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -125,13 +125,20 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "pending",
-      "outputs": [],
+      "result": "已完成「小額終身壽險費率表解析複雜度比較分析報告」（Word，29 頁）。以任務 4 的 17 家保險公司費率表為對象，所有結果都與 SWL_RATE 逐格比對（共 6,988 個費率格）。\n\n**主要發現**\n- 17 家費率表可歸為 7 種版面類型：左右分區、男女交錯、單一年齡欄、年期分頁、性別分頁、年齡欄置中、多區塊並排。實際需要 13 種不同的解析範本。\n- 四種解析方法實測，都只從 PDF 擷取、不讀資料庫：\n\n| 方法 | 正確率 | 錯誤數值 |\n|---|---|---|\n| A 簡易逐行解析 | 37.1% | 3,668 |\n| B 表格擷取 | 9.0% | 17 |\n| C 固定範本（凱基版面套用全部公司） | 48.1% | 2,911 |\n| D 各公司專屬範本 | **100%** | **0** |\n\n- 只寫一套程式時，不只會漏抓，還會產生大量外觀正常的錯誤數值（例如女性費率被放進男性欄），所以解析結果必須自動檢核。\n- 固定範本只適用於版面相同的 5 家；其餘 12 家都需要專屬範本。\n\n**報告內容**：解析流程（8 步驟，其中 5 步驟因公司而異）、17 家版面縮圖、每頁欄位排列實測、13 項版面特徵矩陣、四種方法比較圖表、17 家逐一的解析流程模擬（特殊處理＋專屬範本＋實測結果）、複雜度分級與自動化建議。\n\n**附實測程式**：`template_parser.py`、`analyze.py`、`locate.py`，可重現上列結果。\n\n產出檔案：`outputs/06-parsing-complexity-report/`\n",
+      "status": "completed",
+      "outputs": [
+        "outputs/06-parsing-complexity-report/parsing-complexity-comparison-report.docx",
+        "outputs/06-parsing-complexity-report/README.md",
+        "outputs/06-parsing-complexity-report/template_parser.py",
+        "outputs/06-parsing-complexity-report/analyze.py",
+        "outputs/06-parsing-complexity-report/locate.py",
+        "outputs/06-parsing-complexity-report/case_list.txt"
+      ],
       "createdAt": "2026-12-15T02:38:17.141Z",
-      "copiedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-15T02:38:21.421Z"
+      "copiedAt": "2026-12-15T02:46:58.850Z",
+      "completedAt": "2026-12-15T02:46:58.883Z",
+      "updatedAt": "2026-12-15T02:46:58.883Z"
     }
   ]
 }
