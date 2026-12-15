@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T00:55:19.935Z",
+  "updatedAt": "2026-12-15T01:05:48.364Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -32,13 +32,15 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "pending",
-      "outputs": [],
+      "result": "已完成「PDF 檔案雜湊值比對機制（SHA-256）」技術參考資料（Word，12 頁），沿用第二冊 Final Report 之封面、目錄、標題層級、字型（Arial／標楷體）、表格樣式、頁首頁尾及頁碼設計，作為獨立之技術參考文件；未修改既有 Final Report。\n\n**文件架構**\n- 第一章 技術目的：重複檔案辨識、檔案異動偵測、處理效能最佳化、資料完整性佐證\n- 第二章 技術原理：雜湊函數性質（表 2-1）、SHA-256 運算概要、64 個十六進位字元表示及雪崩效應示例（表 2-2，以 hashlib 實際計算驗證）\n- 第三章 判斷邏輯與比對流程：判斷邏輯（表 3-1）、計算原則、Python 範例、比對流程圖（圖 3-1）\n- 第四章 資料庫欄位設計：`file_hash` CHAR(64) 欄位定義（表 4-1）及索引、小寫、NOT NULL 等設計說明\n- 第五章 適用範圍與技術限制：File-level vs. Content-level（表 5-1）、Metadata／File Identifier／Incremental Update／壓縮結構等造成雜湊值不同之原因、雜湊碰撞機率估算（表 5-2）及實務建議\n- 參考文獻：NIST FIPS 180-4、SP 800-57 Part 1 Rev. 5、NIST Hash Functions、RFC 6234、ISO 32000-2:2020、Python hashlib（均附連結）\n\n**與提示詞不同之處（依 CLAUDE.md 檔案命名規範調整）**\n- 資料夾 `Technical References` → `technical-references/`（repo 根目錄，與 `Final Report/` 同層）\n- 檔名 `PDF File Hash Comparison Mechanism (SHA-256)` → `pdf-file-hash-comparison-sha256.docx`（CLAUDE.md 禁止空白及括號）；文件內標題維持原名稱。\n\n**待確認**\n- 目錄頁碼為靜態值（依 LibreOffice 排版計算）；Word 開啟時若提示更新欄位，請選「是」以重新計算。\n- NIST 已宣布修訂 FIPS 180-4，文件中已加註以官方最新版本為準。\n\n產出檔案：`technical-references/pdf-file-hash-comparison-sha256.docx`\n",
+      "status": "completed",
+      "outputs": [
+        "technical-references/pdf-file-hash-comparison-sha256.docx"
+      ],
       "createdAt": "2026-12-15T00:55:15.171Z",
-      "copiedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-15T00:55:19.634Z"
+      "copiedAt": "2026-12-15T01:05:48.327Z",
+      "completedAt": "2026-12-15T01:05:48.364Z",
+      "updatedAt": "2026-12-15T01:05:48.364Z"
     }
   ]
 }
