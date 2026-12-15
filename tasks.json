@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T03:24:56.502Z",
+  "updatedAt": "2026-12-15T03:26:27.247Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -171,12 +171,12 @@
       "fields": "",
       "format": "",
       "result": "",
-      "status": "pending",
+      "status": "awaiting",
       "outputs": [],
       "createdAt": "2026-12-15T03:24:46.754Z",
-      "copiedAt": null,
+      "copiedAt": "2026-12-15T03:26:27.247Z",
       "completedAt": null,
-      "updatedAt": "2026-12-15T03:24:56.189Z"
+      "updatedAt": "2026-12-15T03:26:27.247Z"
     }
   ]
 }
