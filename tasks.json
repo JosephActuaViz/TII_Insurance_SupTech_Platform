@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:05:41.653Z",
+  "updatedAt": "2026-12-15T02:13:35.022Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -89,6 +89,23 @@
       "copiedAt": "2026-12-15T01:54:31.704Z",
       "completedAt": "2026-12-15T02:05:41.653Z",
       "updatedAt": "2026-12-15T02:05:41.653Z"
+    },
+    {
+      "id": "tmxo2hrcsxb0h",
+      "no": 5,
+      "name": "保發會議_主持人方法論說明_20261211.docx",
+      "desc": "",
+      "prompt": "針對會議中，我提到的方法論，展成成細節，給我一各word檔",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T02:13:23.260Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T02:13:34.719Z"
     }
   ]
 }
