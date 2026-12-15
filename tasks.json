@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T03:17:46.421Z",
+  "updatedAt": "2026-12-15T03:24:56.502Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -160,6 +160,23 @@
       "copiedAt": "2026-12-15T03:17:46.387Z",
       "completedAt": "2026-12-15T03:17:46.421Z",
       "updatedAt": "2026-12-15T03:17:46.421Z"
+    },
+    {
+      "id": "tmxo51kiqemjd",
+      "no": 8,
+      "name": "資料來源說明",
+      "desc": "",
+      "prompt": "1. https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390049 保險公司自行公開資料，\n2. 保發中心資料庫\n\n妳要研究法規，界定資料來源定位，了解資料來源速度\n\n還有另一個 公開資訊\n\n你要多找一點資料來源 說明\"怎麼確保保險公司的商品清單的完整性\"\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T03:24:46.754Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T03:24:56.189Z"
     }
   ]
 }
