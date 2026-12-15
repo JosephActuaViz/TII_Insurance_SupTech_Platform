@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:13:35.022Z",
+  "updatedAt": "2026-12-15T02:17:16.047Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -70,25 +70,32 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "依「每一個資料表獨立成一張圖」重做：同一個案例（中國人壽全民小額終身壽險，`205131MZ1A00823A11D10000000`），壽險相關的 9 張資料表各一張細節圖，另附 1 張總覽。\n\n每張圖左邊是原始費率表 PDF（上方加註 PDF 檔名），右邊逐欄列出**該表全部欄位**：欄位代碼、名稱、本案例值，以及 PDF 位置或資料來源。印在 PDF 或檔名上的欄位以編號標示位置；費率表沒有印出的欄位則說明資料從哪裡來。\n\n- 01 SWL_SOURCE（13 欄）：tii_code、公司代碼、版本序號取自檔名；doc_name 取自標題；保費單位取自「保額：1萬元」\n- 02 SWL_RATE（6 欄）：5 欄複合主鍵逐一對應；584 格逐格驗證一致\n- 03 SWL_PREMIUM_FORM（2 欄）：整份 PDF，附檔案大小與 SHA-256\n- 04 INSURER（4 欄）：標題「中國人壽」對應 former_name\n- 05 PRICING_BASIS（8 欄）：依銷售日對應第 1 期定價基礎\n- 06 LIFE_TABLE（4 欄）、07 LIFE_TABLE_Q（4 欄）：生命表與死亡率的查找路徑\n- 08 SWL_RULE（9 欄）：規則 180、181 讀取的表頭及費率格\n- 09 SWL_ISSUE（5 欄）：同系列名稱不一致的提醒\n\n產出檔案：`outputs/04-life-field-mapping/` 內的 10 張 PNG 及 README.md\n",
+      "result": "依「每一家有賣小額終身壽險的保險公司都要做一套，並用資料夾管理」擴充完成：共 17 家公司、17 個資料夾，每個資料夾 9 張圖（每張資料表一張），合計 153 張。\n\n**做法**\n- 每家公司取最新銷售的版本為案例，資料夾命名為 `<公司代碼>-<保發中心商品編號>/`。\n- 根目錄 `README.md` 有 17 家的索引（商品、銷售日、頁數、費率格定位數）；每個資料夾也有自己的 README。\n- 各公司費率表版面差異很大（男女分欄或分頁、年期分頁、年齡在中間、千元／萬元／十萬元單位等），所以改寫成通用程式：依 SWL_RATE 的實際數值反向找出每一個費率格在 PDF 上的位置，再推出年齡欄、年期表頭、性別標示和單位說明。\n\n**驗證**\n- 16 家的費率格 100% 定位。中華郵政（10 頁、依繳別分列）550 格中定位到 546 格。\n- 所有定位到的格，數值都與 SWL_RATE 一致。\n\n**備註**\n- 合作金庫人壽本版的幣別和保費單位為 NULL，費率表上也沒有單位說明。\n- 原本凱基人壽第 0 版的那套圖已改為各公司最新版。\n\n產出檔案：`outputs/04-life-field-mapping/`（17 個資料夾、153 張 PNG、18 份 README）\n",
       "status": "completed",
       "outputs": [
-        "outputs/04-life-field-mapping/00-overview.png",
-        "outputs/04-life-field-mapping/01-swl-source.png",
-        "outputs/04-life-field-mapping/02-swl-rate.png",
-        "outputs/04-life-field-mapping/03-swl-premium-form.png",
-        "outputs/04-life-field-mapping/04-insurer.png",
-        "outputs/04-life-field-mapping/05-pricing-basis.png",
-        "outputs/04-life-field-mapping/06-life-table.png",
-        "outputs/04-life-field-mapping/07-life-table-q.png",
-        "outputs/04-life-field-mapping/08-swl-rule.png",
-        "outputs/04-life-field-mapping/09-swl-issue.png",
-        "outputs/04-life-field-mapping/README.md"
+        "outputs/04-life-field-mapping/README.md",
+        "outputs/04-life-field-mapping/201-201131MZ1A0FV23A11D10000011/README.md",
+        "outputs/04-life-field-mapping/202-202131MZ1A60023A11D10000010/README.md",
+        "outputs/04-life-field-mapping/203-203131MZ1A03623A11D10000004/README.md",
+        "outputs/04-life-field-mapping/204-204131MZ1AKAB23A11D10000000/README.md",
+        "outputs/04-life-field-mapping/205-205131MZ1A00823A11D10000008/README.md",
+        "outputs/04-life-field-mapping/206-206131MZ1A30323A11D10000002/README.md",
+        "outputs/04-life-field-mapping/208-208131MZ1A02423A11D10000000/README.md",
+        "outputs/04-life-field-mapping/209-209131MZ1A02023A11D10000012/README.md",
+        "outputs/04-life-field-mapping/211-211136MZ1A08523A11D10000007/README.md",
+        "outputs/04-life-field-mapping/216-216131MZ1A23023A11D10000008/README.md",
+        "outputs/04-life-field-mapping/217-217131MZ1A00423A11D10000004/README.md",
+        "outputs/04-life-field-mapping/220-220131MZ1A04623A11D10000000/README.md",
+        "outputs/04-life-field-mapping/221-221131MZ1ATLJ23A11D10000009/README.md",
+        "outputs/04-life-field-mapping/222-222136MZ1A00123A11D10000003/README.md",
+        "outputs/04-life-field-mapping/261-261131MZ1AEL023A11D10000004/README.md",
+        "outputs/04-life-field-mapping/264-264131MZ1AELW23A11D10000003/README.md",
+        "outputs/04-life-field-mapping/267-267131MZ1A00923A11D10000002/README.md"
       ],
       "createdAt": "2026-12-15T01:42:48.884Z",
       "copiedAt": "2026-12-15T01:54:31.704Z",
-      "completedAt": "2026-12-15T02:05:41.653Z",
-      "updatedAt": "2026-12-15T02:05:41.653Z"
+      "completedAt": "2026-12-15T02:17:16.047Z",
+      "updatedAt": "2026-12-15T02:17:16.047Z"
     },
     {
       "id": "tmxo2hrcsxb0h",
