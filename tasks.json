@@ -182,6 +182,23 @@
       "copiedAt": "2026-12-15T03:26:27.247Z",
       "completedAt": "2026-12-15T03:34:04.501Z",
       "updatedAt": "2026-12-15T03:34:04.501Z"
+    },
+    {
+      "id": "tmxo5aph20bip",
+      "no": 9,
+      "name": "針對 POC 的法規內容",
+      "desc": "",
+      "prompt": "針對 POC 的法規內容，做一個法規清單說明，然後要做跟 法規 怎麼檢核 保險商品 的邏輯價購說明\n\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T03:31:53.078Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T03:32:21.328Z"
     }
   ]
 }
