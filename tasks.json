@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T01:43:39.623Z",
+  "updatedAt": "2026-12-15T01:52:40.215Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -51,13 +51,15 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "pending",
-      "outputs": [],
+      "result": "已完成「資料表結構與欄位設計技術說明（Table Schema and Field Design Specification）」（Word，53 頁）。版面沿用 Final Report 的封面、目錄、標題層級、表格樣式和頁首頁尾，依壽險、產險、宣告利率三個領域分章撰寫。\n\n**查證方式**：任務附的截圖沒有存進 repo，所以本文件不是照截圖寫的。結構直接取自 `POC/data/tii_review.db.js` 內嵌的 SQLite 資料庫（schema version 28），並與後端程式（importer、sqlite_catalog、data_checks 等）、內附 JSON 和前端欄位說明交叉比對。\n\n**涵蓋範圍（23 張資料表、141 個欄位）**\n- 共用：INSURER\n- 壽險（小額終身壽險）：SWL_SOURCE、SWL_RATE、SWL_PREMIUM_FORM、PRICING_BASIS、LIFE_TABLE、LIFE_TABLE_Q、SWL_RULE、SWL_ISSUE\n- 產險（住宅火災保險）：PROPERTY_VERSION、PREMIUM_FORM、SPECIFIED_CASE_PREMIUM、PROPERTY_RULE、RULE_CHECK、RULE_CHECK_READ、PROPERTY_ISSUE\n- 宣告利率（利變年金）：ANNUITY_PRODUCT、ANNUITY_VERSION、ANNUITY_SOURCE、DECLARED_RATE、BOND_YIELD、ANNUITY_RULE、ANNUITY_ISSUE\n\n**文件內容**\n- 資料表清單、三個領域的 ERD、資料表關聯一覽（已逐一驗證，均無孤兒資料）。\n- 每張表的基本資訊：設計目的、儲存範圍、欄位數、PK、FK、關聯性和設計邏輯。\n- 每個欄位的 9 個項目，包括 SWL_RATE 五欄複合主鍵的識別意義。\n- 資料完整性與一致性的六個面向（分資料庫層、匯入程式層）。\n- 差異與待確認事項 12 項。\n\n**驗證**：用程式比對文件和實際資料庫，所有資料表、欄位代碼、資料型態、PK、FK、欄位數和筆數全部一致。\n\n**需要確認的重點**\n1. 需求清單中的「費率計算因子表」、「繳費年期表」、「費率屬性定義表」在實際資料庫中不是獨立的表，而是 SWL_RATE、SWL_SOURCE 的欄位。截圖是否為規劃中的正規化設計？\n2. 壽險明細表和各表的 company_code 未宣告 FK，SQLite 的外鍵檢查也沒有啟用。\n3. DECLARED_RATE 用小數、BOND_YIELD 用百分比，利率單位不一致；幣別編碼也不一致（「新台幣」與 TWD 並存）。\n4. SPECIFIED_CASE_PREMIUM 的 case_key（special-2-a2、first-class）各代表什麼承保條件，資料庫裡沒有記載。\n\n依 CLAUDE.md 檔名規範，檔案存放在 `technical-references/`，未修改資料庫、程式碼或 Final Report。\n\n產出檔案：`technical-references/table-schema-and-field-design.docx`\n",
+      "status": "completed",
+      "outputs": [
+        "technical-references/table-schema-and-field-design.docx"
+      ],
       "createdAt": "2026-12-15T01:27:12.130Z",
-      "copiedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-15T01:39:20.808Z"
+      "copiedAt": "2026-12-15T01:52:40.183Z",
+      "completedAt": "2026-12-15T01:52:40.215Z",
+      "updatedAt": "2026-12-15T01:52:40.215Z"
     },
     {
       "id": "tmxo1efxwfhsn",
