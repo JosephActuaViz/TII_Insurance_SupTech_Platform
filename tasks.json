@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T01:54:31.733Z",
+  "updatedAt": "2026-12-15T02:05:41.653Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -70,16 +70,25 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "已完成一個壽險案例圖示：中國人壽全民小額終身壽險（`205131MZ1A00823A11D10000000`，原始版本）。\n\n左半部是原始費率表 PDF，依欄位設計以 ①–⑦ 標示數值位置；右半部列出對應的欄位與資料庫值：\n1. 商品名稱 → `SWL_SOURCE.doc_name`\n2. 「年繳保險費率表」 → `SWL_RATE.premium` 定義為年繳總保費\n3. 男性／女性 → `SWL_RATE.gender`（M／F）\n4. 保額：1萬元 → `SWL_SOURCE.prem_unit`＝10000、`prem_unit_type`＝保額\n5. 6–20 年期 → `SWL_RATE.pay_term`\n6. 年齡欄 → `SWL_RATE.issue_age`（0–82）\n7. 費率格 320 → `SWL_RATE.premium`，並列出這一格的五欄複合主鍵\n\n圖中也列出費率表上沒有印出、由檔名或商品清單取得的欄位（tii_code、company_code、version_no、sale_date、close_date、currency、scenario）。\n\n**驗證**：本頁 584 個費率格與 SWL_RATE 該版本的 584 筆逐格比對，全部一致。\n\n格式如果可以，我再批次產生其他 PDF 的圖示。\n\n產出檔案：`outputs/04-life-field-mapping/life-field-mapping-sample.png`、`outputs/04-life-field-mapping/README.md`\n",
+      "result": "依「每一個資料表獨立成一張圖」重做：同一個案例（中國人壽全民小額終身壽險，`205131MZ1A00823A11D10000000`），壽險相關的 9 張資料表各一張細節圖，另附 1 張總覽。\n\n每張圖左邊是原始費率表 PDF（上方加註 PDF 檔名），右邊逐欄列出**該表全部欄位**：欄位代碼、名稱、本案例值，以及 PDF 位置或資料來源。印在 PDF 或檔名上的欄位以編號標示位置；費率表沒有印出的欄位則說明資料從哪裡來。\n\n- 01 SWL_SOURCE（13 欄）：tii_code、公司代碼、版本序號取自檔名；doc_name 取自標題；保費單位取自「保額：1萬元」\n- 02 SWL_RATE（6 欄）：5 欄複合主鍵逐一對應；584 格逐格驗證一致\n- 03 SWL_PREMIUM_FORM（2 欄）：整份 PDF，附檔案大小與 SHA-256\n- 04 INSURER（4 欄）：標題「中國人壽」對應 former_name\n- 05 PRICING_BASIS（8 欄）：依銷售日對應第 1 期定價基礎\n- 06 LIFE_TABLE（4 欄）、07 LIFE_TABLE_Q（4 欄）：生命表與死亡率的查找路徑\n- 08 SWL_RULE（9 欄）：規則 180、181 讀取的表頭及費率格\n- 09 SWL_ISSUE（5 欄）：同系列名稱不一致的提醒\n\n產出檔案：`outputs/04-life-field-mapping/` 內的 10 張 PNG 及 README.md\n",
       "status": "completed",
       "outputs": [
-        "outputs/04-life-field-mapping/life-field-mapping-sample.png",
+        "outputs/04-life-field-mapping/00-overview.png",
+        "outputs/04-life-field-mapping/01-swl-source.png",
+        "outputs/04-life-field-mapping/02-swl-rate.png",
+        "outputs/04-life-field-mapping/03-swl-premium-form.png",
+        "outputs/04-life-field-mapping/04-insurer.png",
+        "outputs/04-life-field-mapping/05-pricing-basis.png",
+        "outputs/04-life-field-mapping/06-life-table.png",
+        "outputs/04-life-field-mapping/07-life-table-q.png",
+        "outputs/04-life-field-mapping/08-swl-rule.png",
+        "outputs/04-life-field-mapping/09-swl-issue.png",
         "outputs/04-life-field-mapping/README.md"
       ],
       "createdAt": "2026-12-15T01:42:48.884Z",
       "copiedAt": "2026-12-15T01:54:31.704Z",
-      "completedAt": "2026-12-15T01:54:31.733Z",
-      "updatedAt": "2026-12-15T01:54:31.733Z"
+      "completedAt": "2026-12-15T02:05:41.653Z",
+      "updatedAt": "2026-12-15T02:05:41.653Z"
     }
   ]
 }
