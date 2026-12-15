@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T04:24:39.600Z",
+  "updatedAt": "2026-12-15T04:36:02.871Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -235,13 +235,16 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "pending",
-      "outputs": [],
+      "result": "已完成專題報告「資料處理流程方法論及保險商品分類學」（Word，23 頁），依兩則 ChatGPT 對話（資料工程作業模式、保險商品分類學）並加入分類之疊代思維。\n\n1. 三種作業模式（規則式自動化／AI 辨識／人工介入）之比較，及本研究各作業之對應。\n2. 四種混合模式；本研究採「自動化生產、AI 驗證、人工處理例外、回饋為規則」。說明 AI 驗證之具體做法、優點、缺點、風險及改善（兩者同錯→AI 以影像獨立讀取；以 104,890 格黃金資料集校準）及衡量指標。\n3. 保險商品分類學雙軌：法規分類（保險法→授權法規→小額終老規範→POC 151 條規則）與精算分類（給付／保費現金流→精算單元）；以映射鍵（商品 ID、給付項目、規則）連結，分別支援監理工具與費率檢測工具。\n4. 實證：依規範定價基礎（預定利率、附加費用率、生命表、前三年 1.025 倍）重算 234 版本、99,210 格，150 版本差距在 ±1% 內；70 版本低 1% 以上，其中 49 版為網路投保（e 系列）商品，推測附加費用率較低——非違規，但顯示分類需加「銷售通路」維度。\n5. 分類疊代：定義→分類（代碼→名稱→條款）→驗證→發現不一致→修正→版本化；列本研究 5 個疊代實例及分類衡量指標。\n\n輸出：outputs/11-data-processing-methodology/\n",
+      "status": "completed",
+      "outputs": [
+        "outputs/11-data-processing-methodology/data-processing-methodology.docx",
+        "outputs/11-data-processing-methodology/README.md"
+      ],
       "createdAt": "2026-12-15T04:02:18.075Z",
-      "copiedAt": null,
-      "completedAt": null,
-      "updatedAt": "2026-12-15T04:02:18.075Z"
+      "copiedAt": "2026-12-15T04:36:02.830Z",
+      "completedAt": "2026-12-15T04:36:02.871Z",
+      "updatedAt": "2026-12-15T04:36:02.871Z"
     },
     {
       "id": "tmxo6ntx6uply",
