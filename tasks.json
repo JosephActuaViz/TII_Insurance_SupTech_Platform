@@ -1,6 +1,10 @@
 {
   "version": 1,
+<<<<<<< Updated upstream
   "updatedAt": "2026-12-15T03:12:11.653Z",
+=======
+  "updatedAt": "2026-12-15T03:12:28.495Z",
+>>>>>>> Stashed changes
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -138,8 +142,30 @@
       ],
       "createdAt": "2026-12-15T02:38:17.141Z",
       "copiedAt": "2026-12-15T02:46:58.850Z",
+<<<<<<< Updated upstream
       "completedAt": "2026-12-15T03:12:11.653Z",
       "updatedAt": "2026-12-15T03:12:11.653Z"
+=======
+      "completedAt": "2026-12-15T02:46:58.883Z",
+      "updatedAt": "2026-12-15T02:46:58.883Z"
+    },
+    {
+      "id": "tmxo4lmiy03ur",
+      "no": 7,
+      "name": "說明 保險商品系列的概念",
+      "desc": "",
+      "prompt": "保險商品系列是ActuaViz進行的前置整理作業，目標是建立保險商品的血緣，透過血緣，可以去..\n\n其實就是版本，但是保發資料庫，版本有許多問題無法連續，所以我們自己重新校正。\n\n用保發商品資料庫原始資料錯誤分析_20261214.docx當作參考資料\n\n妳要撰寫一份報告，目的是說明目前 保險商品 版本 有許多問題， 我們將商品版本重新洗，綁定成一個保險商品系列，建立血緣後，可以繼續處理資料，例如費用表。",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T03:12:22.858Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T03:12:28.181Z"
+>>>>>>> Stashed changes
     }
   ]
 }
