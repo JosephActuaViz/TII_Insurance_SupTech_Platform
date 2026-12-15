@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T03:44:23.931Z",
+  "updatedAt": "2026-12-15T04:10:05.293Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -205,6 +205,57 @@
       "copiedAt": "2026-12-15T03:40:15.088Z",
       "completedAt": "2026-12-15T03:44:23.931Z",
       "updatedAt": "2026-12-15T03:44:23.931Z"
+    },
+    {
+      "id": "tmxo636cycj73",
+      "no": 10,
+      "name": "要完整",
+      "desc": "",
+      "prompt": "outputs\\04-life-field-mapping\n\noutputs的內容要非常完整的併到\nmethodology-details.docx\n\n我不要縮圖，縮圖看不清楚\n\n我寧願頁數很多，超級多\n\n也要講清楚 解析工程的 完整邏輯跟範例\n\n\n另外，要參考 商品系列的血緣概念，參考保發會議_主持人方法論說明_20261211.docx的論述\n\n把 前 後版 中間的費率表 怎麼透過血緣補上\n\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T03:54:01.330Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T03:55:32.605Z"
+    },
+    {
+      "id": "tmxo6dtnfxjm3",
+      "no": 11,
+      "name": "建立資料處理流程的方法論",
+      "desc": "",
+      "prompt": "https://chatgpt.com/share/6b20bba6-a200-83ee-817d-878ba06b8837\n\n參考上面，你應該建立完整的論述\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T04:02:18.075Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T04:02:18.075Z"
+    },
+    {
+      "id": "tmxo6ntx6uply",
+      "no": 12,
+      "name": "撰寫期中報告，日期是今天",
+      "desc": "",
+      "prompt": "你的目標是在產生 Final Report 前\n的前置報告，這份報告主要以 POC 內容作展開\n但是，方法論已經要調整成 保發會議_主持人方法論說明_20261211.docx 的方法論\n有些方法論在 POC 內容 還沒實作\n\n因為做了很多分析在前面的任務\n你現在應以達成\n10-2需求說明暨評審辦法1151008V2.docx 為目標\n\n參考 已經交付的\n企劃書跟計劃書\n\n去製作 Final Report 的 前置報告  << 定義為期中報告\n\n不用交代還沒做的\n\n就是以保發會議_主持人方法論說明_20261211.docx 的方法論開展的\n\n針對三個demo 產險、壽險、宣告利率的論述\n\n對於POC 內容跟方法論不一致，應該以方法論為主，POC輔助視覺\n\n我希望你判斷前置任務結果的正確性\n\n盡量完整地呈現報告內容\n\n不要縮減頁面，讓閱讀者可以掌握 要如果做出來 整個系統\n\n多利用POC畫面的截圖，可以開瀏覽器截圖\n",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T04:10:04.986Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T04:10:04.986Z"
     }
   ]
 }

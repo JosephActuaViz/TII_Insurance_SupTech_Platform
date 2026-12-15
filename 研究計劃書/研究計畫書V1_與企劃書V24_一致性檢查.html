@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究計畫書 V1 × 廠商企劃書 V24 一致性檢查</title>
+<style>
+  :root{--ink:#1f2933;--muted:#5f6b7a;--line:#d9dee5;--bg:#f7f8fa;--hi:#b42318;--hi-bg:#fdecea;--md:#b54708;--md-bg:#fef4e6;--lo:#175cd3;--lo-bg:#eaf2ff;--ok:#067647;--ok-bg:#e8f6ef;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+  main{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+  h3{font-size:16px;margin:24px 0 8px}
+  .meta{color:var(--muted);font-size:13.5px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:14px 0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .kpi b{display:block;font-size:28px;line-height:1.2}
+  .kpi span{color:var(--muted);font-size:13px}
+  .kpi.hi b{color:var(--hi)} .kpi.md b{color:var(--md)} .kpi.lo b{color:var(--lo)} .kpi.ok b{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#eef1f5;font-weight:600;white-space:nowrap}
+  td.n{white-space:nowrap;color:var(--muted)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+  .tag.hi{background:var(--hi-bg);color:var(--hi)} .tag.md{background:var(--md-bg);color:var(--md)} .tag.lo{background:var(--lo-bg);color:var(--lo)} .tag.ok{background:var(--ok-bg);color:var(--ok)}
+  .loc{font-size:12.5px;color:var(--muted)}
+  q{quotes:"「" "」"}
+  .fix{color:#0b4f2e}
+  ul{margin:6px 0 6px 1.2em;padding:0}
+  .note{background:#fffbe6;border-left:4px solid #e0b100;padding:10px 14px;margin:12px 0;font-size:14px}
+  @media print{body{background:#fff} .card,.kpi{break-inside:avoid}}
+  @media (max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>研究計畫書 V1 × 廠商企劃書 V24 一致性檢查</h1>
+<div class="meta">
+  檢查日期：115年11月17日｜檢查人：Claude（受江志祥委託）<br>
+  基準文件（以此為準）：<code>廠商企劃書/推動自動化及AI導入保險商品審查可行性研究案_廠商企劃書_V24.docx</code><br>
+  受檢文件：<code>研究計劃書/研究計畫書_20261112_V1.docx</code><br>
+  參考文件：<code>10_契約書_1151007.doc</code>、<code>10-1投標須知.doc</code>、<code>10-2需求說明暨評審辦法1151008V2.docx</code>
+</div>
+
+<h2>一、結論摘要</h2>
+<div class="kpis">
+  <div class="kpi hi"><b>5</b><span>高度：與企劃書衝突、縮減承諾或缺少必要章節</span></div>
+  <div class="kpi md"><b>8</b><span>中度：漏列企劃書承諾或程序</span></div>
+  <div class="kpi lo"><b>8</b><span>低度：細節遺漏、用語</span></div>
+  <div class="kpi ok"><b>12</b><span>一致：文字或內容與企劃書相符</span></div>
+</div>
+<div class="card">
+  <p><b>整體判斷：</b>研究計畫書 V1 的第一章（緒論）與第三章（研究方法）大多改寫自企劃書 V24 第一至四章，文字與架構高度一致。但 V1 有三類問題需要修正：</p>
+  <ul>
+    <li><b>範圍比企劃書窄：</b>V24 寫的是驗證後<q>再擴大至其他商品類型</q>，V1 改成只在報告中<q>評估推及</q>。宣告利率也從<q>利率變動型及萬能型</q>縮減為只有利率變動型年金。</li>
+    <li><b>自相矛盾：</b>條款和商品說明書在 V1 表2-4 列為<q>不納入</q>，但 V24 和 V1 自己的研究方法都要用到條款。</li>
+    <li><b>缺少章節：</b>V24 第五至八章、第十章的交付時程、工作計畫、既有智慧財產揭露、經費及人力分工，V1 都沒有。</li>
+  </ul>
+  <p>依投標須知，得標廠商企劃書<q>均視為契約之一部分</q>。研究計畫書依契約第十八條也是契約附件，兩者若有出入，可能被認定為縮減履約範圍，或在驗收時產生爭議。建議 V2 全面對齊 V24：<b>V24 已承諾的內容不可縮減，V1 新增的細節只能更具體，不能與 V24 牴觸。</b></p>
+</div>
+
+<h2>二、不一致項目</h2>
+<p class="meta">位置欄：「V1」指研究計畫書_20261112_V1；「V24」指廠商企劃書_V24。</p>
+
+<h3>（一）高度</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>議題</th><th>V1 內容</th><th>V24 內容（基準）</th><th>建議修正</th></tr>
+<tr><td class="n">H1</td><td><span class="tag hi">高</span></td><td>驗證範圍縮減</td>
+<td><span class="loc">V1 2.1、3.1、表2-1</span><br>先完成代表性商品驗證後，<q>再於研究報告中評估推及其他商品類型之可行性</q>；實際驗證只做壽險、產險各一類加利變年金。</td>
+<td><span class="loc">V24 3.1</span><br>確認方法可行後，<q>再擴大至其他商品類型</q>，並<q>累積不同商品類型之比較資訊</q>。</td>
+<td class="fix">恢復 V24 的說法：代表性商品類型是<b>優先完成</b>端到端驗證的對象，不是唯一的驗證範圍。時間允許時擴大到其他商品類型；擴大不了的，在研究報告中評估推及的可行性。</td></tr>
+<tr><td class="n">H2</td><td><span class="tag hi">高</span></td><td>條款、說明書是否納入（自相矛盾）</td>
+<td><span class="loc">V1 表2-4、表3-1 S3</span><br>條款<q>不納入</q>、商品內容說明<q>不納入</q>；S3 的文件類型已刪去條款與說明書。<br><span class="loc">V1 3.3.2、3.3.3</span><br>但又寫<q>條款文字以大型語言模型輔助辨識</q>、<q>需理解條款內容者，以大型語言模型輔助判定</q>。</td>
+<td><span class="loc">V24 表3-1 S3、表4-1、表4-2、4.2.1(四)、4.3.1</span><br>S3 辨識<q>條款、費率表、說明書、利率公告</q>；資料涵蓋率含<q>條款、費率表、宣告利率等</q>；條款文字用於擷取商品條件與輔助分類。V24 9.3 也把 AI 條款解析列為核心能力。</td>
+<td class="fix">表2-4 改為：條款與商品說明書<b>納入</b>，用途是商品條件擷取、商品分類及同類配對；<b>不做條款合規比對</b>。S3 恢復四種文件類型。</td></tr>
+<tr><td class="n">H3</td><td><span class="tag hi">高</span></td><td>宣告利率範圍縮減</td>
+<td><span class="loc">V1 表2-2、1.4</span><br>宣告利率只驗證<q>利率變動型年金</q>。</td>
+<td><span class="loc">V24 表4-1</span><br><q>利率變動型及萬能型等商品之每月宣告利率</q>。</td>
+<td class="fix">改為<q>利率變動型年金、利率變動型壽險及萬能型等商品之宣告利率</q>，以利變年金<b>優先</b>驗證。</td></tr>
+<tr><td class="n">H4</td><td><span class="tag hi">高</span></td><td>缺少 V24 已承諾的章節</td>
+<td><span class="loc">V1 全文</span><br>只有四章：緒論、範圍與資料、研究方法、預期成果。</td>
+<td><span class="loc">V24 第五～八、十章</span><br>5.5 交付時程（表5-1）、第六章 WBS、甘特圖、里程碑 M1～M6、溝通機制、風險管理；第七章既有 IP 揭露（表7-1 ActuaWorks）；第八章人力（12人、314人天）、工時、經費表、付款方式；10.8 分工。</td>
+<td class="fix">補上第五章「工作計畫與執行時程」（照搬 V24 表6-1～6-4，週次換成實際日期）、第六章「既有智慧財產揭露及授權」（照搬 V24 表7-1、7.2）、第七章「經費預算」（照搬 V24 表8-1～8-4，總價 NT$1,000,000、20%/80%）、第八章「組織及分工」（照搬 V24 表10-1、10-9）。<br>依經費編列基準，計畫書須列明支用項目；契約第四條規定，日後調整預算科目時，也以這份預算表為比對基準。</td></tr>
+<tr><td class="n">H5</td><td><span class="tag hi">高</span></td><td>地端執行 vs. ActuaWorks SaaS</td>
+<td><span class="loc">V1 1.4(五)、3.2</span><br>AI 模型均在地端執行，<q>不使用雲端AI服務或外部運算資源</q>（符合契約第十四條第六款）。</td>
+<td><span class="loc">V24 表7-1</span><br>ActuaWorks 相關分析程式<q>含以Microsoft Excel增益集形式提供之SaaS工具</q>，用於費率檢核及比較。<br><span class="loc">V24 3.3</span><br>只寫不使用 DeepSeek，沒有寫地端。</td>
+<td class="fix">保留 V1 的地端聲明（比 V24 正確）。補 IP 揭露章節時，表7-1 加註：<q>本案使用之 ActuaWorks 元件均以地端部署版本執行，不連線雲端服務</q>。否則 SaaS 字樣會和契約第十四條第六款、V1 1.4(五) 衝突。</td></tr>
+</table>
+
+<h3>（二）中度</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>議題</th><th>V1 內容</th><th>V24 內容（基準）</th><th>建議修正</th></tr>
+<tr><td class="n">M1</td><td><span class="tag md">中</span></td><td>啟動會議確認程序消失</td>
+<td><span class="loc">V1 2.1、2.2</span><br>商品類型由本研究<q>依研究目的…選定</q>，<q>得改選</q>；沒有提到和保發中心確認。</td>
+<td><span class="loc">V24 2.1、4.1.1、M1</span><br><q>於專案啟動會議確認優先研究之商品類型及規範範圍</q>；資料來源<q>實際範圍將於專案啟動會議與保發中心確認</q>。</td>
+<td class="fix">加註：商品類型、規範範圍及資料來源，<b>經專案啟動會議與保發中心確認</b>後定案；改選時也要經保發中心同意。若啟動會議已開過，就寫明確認結果與日期。</td></tr>
+<tr><td class="n">M2</td><td><span class="tag md">中</span></td><td>判定標準、門檻、抽樣的協商機制</td>
+<td><span class="loc">V1 3.5(三)、3.3.6、3.6</span><br>抽樣固定為分層隨機抽樣；Outlier 門檻依資料分布確定；三級判定水準<q>依各應用情境之審查需求訂定</q>。都沒有寫和保發中心討論。</td>
+<td><span class="loc">V24 3.4一(三)、4.6.2、2.7(一)1、4.9.1</span><br>抽樣方式及樣本數、Outlier 門檻、三級分類量化判定標準，都<q>與保發中心討論確認</q>。</td>
+<td class="fix">三處都補上<q>並與保發中心討論確認</q>。V1 提的分層隨機抽樣可以保留，作為建議方案。</td></tr>
+<tr><td class="n">M3</td><td><span class="tag md">中</span></td><td>Outlier 方法收窄</td>
+<td><span class="loc">V1 3.3.6</span><br>門檻<q>以穩健統計方法（如以中位數及四分位距為基礎之方法）界定</q>。</td>
+<td><span class="loc">V24 4.6.1</span><br>評估採用描述統計、分位數分析、穩健統計及統計模型（如 GLM），<q>統計模型可用於建立條件調整後之費率比較基準</q>，各方法以實際資料驗證。</td>
+<td class="fix">保留 IQR 作為初步門檻的例子，但恢復 V24 的四類方法和 GLM 條件調整比較基準，說明會比較各方法的適用性。</td></tr>
+<tr><td class="n">M4</td><td><span class="tag md">中</span></td><td>目標一的驗證重點指標被刪除</td>
+<td><span class="loc">V1 表3-4</span><br>只列辦法所列指標，<q>規範可規則化比例</q>等建議增列指標全部沒有。</td>
+<td><span class="loc">V24 表2-1、表4-4</span><br>目標一的驗證重點就是<q>規範可規則化比例</q>；其他各節另有 18 項建議增列指標（如人工修正率、無法判定比例、可追溯比例、端到端正確率、時間節省率）。</td>
+<td class="fix">表3-4 加一欄「建議增列指標（視研究需要擇用）」，至少列入<q>規範可規則化比例</q>（目標一）、<q>無法判定比例</q>、<q>人工介入率</q>、<q>可追溯比例</q>。</td></tr>
+<tr><td class="n">M5</td><td><span class="tag md">中</span></td><td>目標別的具體產出沒有列出</td>
+<td><span class="loc">V1 4.1</span><br>研究產出只分研究報告、資料、方法、技術文件、展示網頁五大類。</td>
+<td><span class="loc">V24 2.1～2.7、表2-1</span><br>每個目標都有具體產出，例如規範盤點清冊、規範規則化對照表、抽樣清冊及人工覆核紀錄、自動化協助程度評估表、審查工作人機分工建議、可行性分類表。</td>
+<td class="fix">在 1.2 或 4.1 補上 V24 表2-1（目標 → 章節 → 主要產出 → 驗證重點），並沿用 V24 的說明：<q>納入研究報告或其附件提交，不另行單獨交付</q>。</td></tr>
+<tr><td class="n">M6</td><td><span class="tag md">中</span></td><td>新增交付物：成果展示網頁</td>
+<td><span class="loc">V1 4.1 五</span><br>新增<q>成果展示網頁：以離線靜態網頁形式…</q>。</td>
+<td><span class="loc">V24 表5-1、5.6</span><br>交付項目沒有展示網頁。</td>
+<td class="fix">寫進計畫書就會成為驗收項目。建議改為<q>研究報告之輔助呈現</q>，放在研究報告附件或光碟內，並註明不屬獨立交付項目、不是資訊系統；或者直接刪除。</td></tr>
+<tr><td class="n">M7</td><td><span class="tag md">中</span></td><td>交付範圍沒有連結既有技術</td>
+<td><span class="loc">V1 4.2</span><br>技術手段<q>依契約書第六條提供使用許可</q>，沒有提到既有技術。</td>
+<td><span class="loc">V24 5.6(二)</span><br><q>其中包含本公司既有技術（詳第七章）</q>。</td>
+<td class="fix">補上這句話，並連結到新增的 IP 揭露章節（見 H4）。這是保住 ActuaWorks 屬於「乙方技術」的關鍵連結。</td></tr>
+<tr><td class="n">M8</td><td><span class="tag md">中</span></td><td>交付項目及時程表</td>
+<td><span class="loc">V1</span><br>沒有交付時程。</td>
+<td><span class="loc">V24 5.5、表5-1</span><br>研究計畫書（第一期款條件）、12/15 初稿、第二期款前系統架構說明書、12/24 正式報告 3 本、光碟、修正對照表。</td>
+<td class="fix">在第四章增列 4.4「報告提送方式及時程」，照搬 V24 表5-1。</td></tr>
+</table>
+
+<h3>（三）低度</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>議題</th><th>差異說明</th><th>建議修正</th></tr>
+<tr><td class="n">L1</td><td><span class="tag lo">低</span></td><td>同類配對層次</td><td>V24 4.5.1 有三層配對：商品類型 → 關鍵條件 → 加權相似度。V1 3.3.5 只寫<q>分層配對規則</q>。</td><td class="fix">補上第三層的加權相似度配對。</td></tr>
+<tr><td class="n">L2</td><td><span class="tag lo">低</span></td><td>觸發原因例示</td><td>V24 4.6.3 有例子，例如特定年齡區段費率偏高、宣告利率高於同幣別商品。V1 沒有。</td><td class="fix">補上例子，委員比較容易理解。</td></tr>
+<tr><td class="n">L3</td><td><span class="tag lo">低</span></td><td>Outlier 誤判原因分析</td><td>V24 4.6.4 把誤判原因分成「方法問題」和「資料問題」。V1 沒有。</td><td class="fix">補在 3.3.6。</td></tr>
+<tr><td class="n">L4</td><td><span class="tag lo">低</span></td><td>版本控管</td><td>V24 3.2 寫<q>程式、規則及參數納入版本控管</q>。V1 沒有。</td><td class="fix">補在 3.1 或 3.2。這也是第二期款技術文件的基礎。</td></tr>
+<tr><td class="n">L5</td><td><span class="tag lo">低</span></td><td>網站使用規範</td><td>V24 4.1.2 寫<q>遵循各網站之使用規範，控制存取頻率</q>。V1 3.3.1 沒有。</td><td class="fix">補上，降低爬取公開資料的法律風險。</td></tr>
+<tr><td class="n">L6</td><td><span class="tag lo">低</span></td><td>人工覆核人員</td><td>V24 第十章指定保險資料團隊（呂〇、林〇瑢、江〇薇）負責人工覆核，精算判斷由江志祥負責。V1 3.5(二) 只寫<q>具保險商品或精算專業之人員</q>。</td><td class="fix">寫明負責團隊，並和 V24 表10-1 一致。</td></tr>
+<tr><td class="n">L7</td><td><span class="tag lo">低</span></td><td>章節說明</td><td>V1 1.6 寫<q>共分四章</q>，補章節後要一起改，目錄也要更新。</td><td class="fix">V2 定稿時更新。</td></tr>
+<tr><td class="n">L8</td><td><span class="tag lo">低</span></td><td>誤判率定義（兩份文件一致，但名詞有疑慮）</td><td>V1 表3-5 和 V24 表3-3 的定義相同，分母是<q>判定為異常之件數</q>，統計上是 False Discovery Rate（1 − Precision），不是 False Positive Rate。</td><td class="fix">不違反一致性。若要修正，兩份文件的說法要一致，例如在說明欄加註<q>即 1 − 精確率（Precision）</q>。</td></tr>
+</table>
+
+<h2>三、一致項目（不需修改）</h2>
+<table>
+<tr><th>#</th><th>項目</th><th>V1 位置</th><th>V24 位置</th><th>狀態</th></tr>
+<tr><td class="n">C1</td><td>研究背景及五項挑戰</td><td>1.1</td><td>1.2 一、二</td><td><span class="tag ok">文字一致</span></td></tr>
+<tr><td class="n">C2</td><td>七項研究目的</td><td>1.2</td><td>第二章 2.1～2.7 目標文字</td><td><span class="tag ok">文字一致</span></td></tr>
+<tr><td class="n">C3</td><td>三層研究架構表</td><td>表1-1</td><td>表1-2</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td class="n">C4</td><td>四項研究問題</td><td>1.3</td><td>1.2 三</td><td><span class="tag ok">文字一致</span></td></tr>
+<tr><td class="n">C5</td><td>五項研究原則</td><td>1.5</td><td>1.3 三</td><td><span class="tag ok">文字一致</span></td></tr>
+<tr><td class="n">C6</td><td>S1～S8 處理流程</td><td>表3-1</td><td>表3-1</td><td><span class="tag ok">一致</span>（S3 除外，見 H2）</td></tr>
+<tr><td class="n">C7</td><td>技術選用原則（規則優先）</td><td>表3-2</td><td>表3-2</td><td><span class="tag ok">一致</span>（V1 另加地端聲明，正確）</td></tr>
+<tr><td class="n">C8</td><td>規範檢核三模式、三類結果</td><td>3.3.4</td><td>4.4.1～4.4.3</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td class="n">C9</td><td>自動化程度四類、十三階段</td><td>3.3.7</td><td>4.7.1</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td class="n">C10</td><td>追溯鏈（資料血緣）</td><td>3.3.8</td><td>4.8.2</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td class="n">C11</td><td>代表性指標計算、標準答案原則、不保證正確率</td><td>表3-5、3.5</td><td>表3-3、3.4</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td class="n">C12</td><td>交付範圍排除（不含可上線系統、維運、教育訓練、移轉）</td><td>4.2</td><td>5.6(三)</td><td><span class="tag ok">一致</span></td></tr>
+</table>
+
+<h2>四、V1 新增、與 V24 不衝突的內容（建議保留）</h2>
+<div class="card">
+<ul>
+  <li><b>資料基準日 115/11/20</b>（V1 2.5）：比 V24 的<q>蒐集時點</q>更明確，結果可以重現。建議在啟動會議請保發中心確認。</li>
+  <li><b>商品狀態三分類</b>（V1 表2-3）：把停售但仍有有效保單的商品列為監理關注範圍，是 V24 沒有、但很專業的補充。</li>
+  <li><b>精算說明書不納入及其影響</b>（V1 表2-4）：誠實揭露<q>計算公式檢核正確率</q>會受限制，有助於管理委員期待。</li>
+  <li><b>地端執行聲明</b>（V1 1.4(五)、3.2）：符合契約第十四條第六款，V24 反而沒有。</li>
+  <li><b>可行性三級判定原則</b>（V1 3.6 (一)～(三)）：比 V24 4.9.1 更具體，可以保留，再加上和保發中心確認（M2）。</li>
+  <li><b>研究限制（二）～（四）</b>（V1 1.4）：驗證範圍推論、異常樣本稀少、基準日後的異動，和 V24 表6-4 的風險一致，寫得更完整。</li>
+</ul>
+</div>
+
+<h2>五、V2 修正優先順序</h2>
+<div class="card">
+<ol>
+  <li><b>H1、H3：</b>恢復 V24 的驗證範圍和宣告利率範圍，避免被認定為縮減履約。</li>
+  <li><b>H2：</b>統一條款和說明書的納入方式，消除自相矛盾。</li>
+  <li><b>H4、H5、M7：</b>補上 IP 揭露（含 ActuaWorks 地端部署聲明）、經費、時程、分工四個章節。這是第一期驗收最可能被要求補件的部分。</li>
+  <li><b>M1、M2：</b>補回和保發中心確認的程序。</li>
+  <li><b>M4～M6、M8：</b>補指標、產出表和交付時程，處理展示網頁的定位。</li>
+  <li><b>L1～L8：</b>細節補強，定稿時一起處理。</li>
+</ol>
+</div>
+<div class="note">本報告只比對文件內容，不涉及排版。V24 第九章（團隊服務實績）屬評選用內容，研究計畫書不需要收錄，所以不列為缺漏。</div>
+
+<h2 id="deep">六、重點章節逐節檢查（115/11/17 增補）</h2>
+<p class="meta">檢查範圍：1.4、2.2、2.4、2.7、3.3.6、3.4、3.5、3.6，頁碼依 V1 目錄。每一節都從三個角度看：與 V24 是否一致、是否符合契約及需求說明、內部邏輯與精算統計是否正確。表2-4 待 11/18 週會（T07）決定，該節的檢查結果寫成會議決策清單。</p>
+
+<h3>6.1　1.4 研究範圍與限制（p.5）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">1.4-1</td><td><span class="tag hi">高</span></td><td>驗證範圍和宣告利率範圍比 V24 窄（同 H1、H3）。</td><td class="fix">改寫為：<q>實際資料驗證以壽險、產險各一個代表性商品類型及利率變動型年金之宣告利率<b>優先</b>完成端到端驗證，並於執行期間內視進度擴大至其他商品類型及萬能型等商品之宣告利率</q>。</td></tr>
+<tr><td class="n">1.4-2</td><td><span class="tag md">中</span></td><td>研究資料只寫<q>公開之費率表、宣告利率及相關法規</q>，漏了 2.6 表2-5 的<q>保發中心提供之資料</q>，也漏了需求目標一的<q>包含但不限於本中心所提供之範圍</q>；條款的納入方式也還沒確定（T07）。</td><td class="fix">改為<q>研究資料以公開之商品文件、費率表、宣告利率及相關法規，以及保發中心提供之資料為範圍</q>。條款的寫法等 T07 決定後再一起改。</td></tr>
+<tr><td class="n">1.4-3</td><td><span class="tag md">中</span></td><td>研究限制漏了兩項，和第二章不一致：精算說明書沒有公開，所以標準計算公式檢核會受限（表2-4 有寫）；停售商品沒有納入實際驗證（2.3 有寫）。</td><td class="fix">補上限制（六）<q>標準計算公式檢核受精算說明書未公開之限制</q>，以及限制（七）<q>停售商品不納入實際驗證</q>。</td></tr>
+<tr><td class="n">1.4-4</td><td><span class="tag md">中</span></td><td>資料基準日 115/11/20 只剩 3 天。要判定「基準日當日仍在銷售」，必須在當天保存來源快照（snapshot）；如果事後才蒐集，就沒辦法證明基準日當天的狀態。</td><td class="fix">加註：<q>於資料基準日完成商品清單及來源頁面快照，並記錄取得時間及雜湊值</q>。如果 11/20 來不及，改為<q>簽約後第 N 日</q>或 11/18 週會決定的日期。</td></tr>
+<tr><td class="n">1.4-5</td><td><span class="tag lo">低</span></td><td>限制（三）承認異常樣本稀少，但沒有提出因應方式（V24 也沒有）。</td><td class="fix">加上：<q>漏判率將附信賴區間揭露</q>。也可以加：<q>得以人工注入已知偏離案例作為輔助驗證，惟不作為可行性判定之唯一依據</q>，這樣符合需求說明「不得僅以模擬資料」的規定。</td></tr>
+</table>
+
+<h3>6.2　2.2 商品範圍・表2-2（p.7）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">2.2-1</td><td><span class="tag hi">高</span></td><td><b>規範符合性檢核可能完全沒有驗證。</b>表2-2 的壽險和產險兩列，都寫<q>具明確費率規範者，<u>並</u>進行規範符合性檢核</q>，是附條件的。如果選到的兩類商品都沒有規章費率或標準費率，需求第五點（四）和目標三就完全沒有實證。這是本案的核心項目之一。</td><td class="fix">選擇條件要寫明：<b>至少一個驗證商品類型必須有規章費率、標準費率或費率上下限等明確規範</b>。產險建議選費率由主管機關訂定或統一適用的險種，例如強制汽車責任保險、住宅地震基本保險，實際險種請 11/18 週會確認。這樣才能實際示範「查表比對」這種檢核模式。</td></tr>
+<tr><td class="n">2.2-2</td><td><span class="tag md">中</span></td><td>商品類型還沒填。V24 2.1 規定在啟動會議確認，Demo 資料夾已經有小額終老資料集（<code>life_small_whole_life_2026-10-26.csv</code>）。</td><td class="fix">11/18 週會決定後，直接把商品類型名稱填入表2-2，例如壽險填小額終老保險。並註明<q>經 115/11/18 會議與保發中心確認</q>。</td></tr>
+<tr><td class="n">2.2-3</td><td><span class="tag md">中</span></td><td>選擇條件沒有寫「樣本數」。同類比較和 Outlier 需要群組裡有足夠的商品，才能建立市場分布；商品數太少的類型，3.3.6 就沒辦法驗證。</td><td class="fix">選擇構面再加一項：<q>全市場現售商品數足以建立市場分布（原則上同類群組不少於 ○ 件）</q>。</td></tr>
+<tr><td class="n">2.2-4</td><td><span class="tag md">中</span></td><td><q>得改選同類別之其他商品類型</q>沒有寫要經保發中心同意（同 M1）。</td><td class="fix">改為<q>經保發中心同意後得改選</q>。</td></tr>
+<tr><td class="n">2.2-5</td><td><span class="tag lo">低</span></td><td>宣告利率只列利變年金（同 H3）；也沒有寫比較的分群依據，例如幣別、躉繳或分期。</td><td class="fix">驗證重點補上<q>依幣別及繳費方式分群比較</q>。</td></tr>
+</table>
+
+<h3>6.3　2.4 文件範圍・表2-4（p.8）— T07 11/18 週會決策清單</h3>
+<div class="note">表2-4 待 11/18 週會決定，以下列出需要會議拍板的事項和建議選項，決定後再改表。</div>
+<table>
+<tr><th>#</th><th>決策事項</th><th>V1 現況</th><th>問題</th><th>建議選項</th></tr>
+<tr><td class="n">T07-a</td><td>條款是否納入</td><td>不納入</td><td>和 V24（S3、4.2.1、4.3.1）以及 V1 3.3.2、3.3.3 矛盾（H2）。</td><td class="fix"><b>建議：納入</b>，用途限於商品條件擷取和商品分類；不做條款合規比對。</td></tr>
+<tr><td class="n">T07-b</td><td>商品內容說明（商品說明書）是否納入</td><td>用途寫分類及配對，但標「不納入」</td><td>同一列的用途和結論自相矛盾。</td><td class="fix"><b>建議：納入</b>，用途照原列（商品分類、同類配對）。</td></tr>
+<tr><td class="n">T07-c</td><td>保單價值準備金表是否納入</td><td>表2-4 沒列；表2-5 有列</td><td>兩表不一致。精算說明書沒有公開，保價金表搭配費率表是「標準計算公式檢核」少數能用公開資料部分驗證的途徑。</td><td class="fix"><b>建議：部分納入</b>，用於驗證商品類型的公式重算可行性評估。不納入的話，表2-5 要一併刪除。</td></tr>
+<tr><td class="n">T07-d</td><td>法規名稱</td><td><q>保險商品審查應注意事項</q></td><td>名稱不精確。人身保險和財產保險各有各的審查應注意事項；驗證範圍含產險，所以兩種都要列。</td><td class="fix">改為<q>人身保險商品審查應注意事項、財產保險商品審查應注意事項（以資料基準日有效版本為準）及驗證商品類型之相關規範</q>。請法遵或精算同仁核對正式名稱。</td></tr>
+<tr><td class="n">T07-e</td><td>保發中心保險商品資料庫的可用性</td><td>列為費率表、條款、說明書的來源</td><td>要確認這個資料庫是否公開提供費率表下載、是否允許自動化擷取，或須由保發中心提供匯出資料。這會直接影響 S1、S2 的自動化程度計算。</td><td class="fix">會中請保發中心確認存取方式（公開擷取、帳號存取或批次提供）和使用限制。</td></tr>
+<tr><td class="n">T07-f</td><td>表格欄位</td><td>「是否納入」只有是、否、部分三種</td><td>「部分納入」的範圍沒寫清楚。</td><td class="fix">加一欄「納入範圍說明」，或在註腳逐項說明。</td></tr>
+</table>
+
+<h3>6.4　2.7 無法取得或無法納入之資料（p.10）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">2.7-1</td><td><span class="tag md">中</span></td><td><b>「範圍外」和「範圍內但未取得」混在一起。</b>表2-4 刻意不納入的文件（範圍外），不應算進資料缺漏比例；只有範圍內應蒐集但沒拿到的資料，才算缺漏。現在的寫法沒有分開，涵蓋率和缺漏比例的分母會不清楚。</td><td class="fix">加一段：<q>依表2-4 界定為不納入之文件，屬研究範圍外，不計入缺漏；本節所稱無法取得、無法辨識或無法納入，係指研究範圍內應蒐集之資料</q>。</td></tr>
+<tr><td class="n">2.7-2</td><td><span class="tag md">中</span></td><td>需求說明分成「無法取得、無法辨識、無法納入」三類，V1 列的原因卻沒有對應到這三類。</td><td class="fix">改成表格，原因代碼分屬三類。例如：無法取得 ＝ 未公開、需登入、網站禁止自動存取、連結失效；無法辨識 ＝ 影像品質不足、加密或損毀、格式特殊；無法納入 ＝ 內容不完整、條件無法結構化、不符比較條件。</td></tr>
+<tr><td class="n">2.7-3</td><td><span class="tag lo">低</span></td><td>原因清單漏了「網站使用條款或 robots 設定禁止自動擷取」和「動態載入失敗」，這兩種在實務上最常見；V24 4.1.2 也承諾會遵循網站使用規範。</td><td class="fix">補進原因清單。</td></tr>
+<tr><td class="n">2.7-4</td><td><span class="tag lo">低</span></td><td>只寫<q>說明其對研究結果之影響</q>，沒有說怎麼評估影響。</td><td class="fix">加上：<q>按保險公司及商品類型分別統計，並評估缺漏是否集中於特定公司或格式而造成比較偏誤</q>。</td></tr>
+</table>
+
+<h3>6.5　3.3.6 費率及宣告利率之 Outlier 辨識・表3-3（p.14）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">3.3.6-1</td><td><span class="tag hi">高</span></td><td><b>沒有寫怎麼從費率格判定到「商品」。</b>一張費率表有很多格（年齡 × 性別 × 繳費年期）。偏離可能只出現在部分格子，V24 4.6.3 的觸發原因例子<q>特定年齡區段費率偏高</q>就是格子層級。V1 卻沒有說明，格子層級的偏離怎麼匯總成商品層級的 Outlier 和等級。</td><td class="fix">加一段兩層判定：先在格子層級（同條件、同群組）計算偏離程度，再匯總到商品層級。匯總方式例如：超過門檻的格子比例、加權平均偏離。觸發原因從超過門檻的格子推出來。</td></tr>
+<tr><td class="n">3.3.6-2</td><td><span class="tag md">中</span></td><td>表3-3 的判定條件<q>最為顯著、明顯、輕微</q>是用文字循環定義，沒有初步數值，委員沒辦法審查；正文提到 IQR，表格卻沒有反映。</td><td class="fix">表中先列初步門檻，並註明會和保發中心確認（M2）。例如：<br>高度：偏離超過 Q3 + 3×IQR 或低於 Q1 − 3×IQR；或穩健 z 分數大於 3.5。<br>中度：落在 1.5～3 倍 IQR 之間；或穩健 z 分數介於 2.5 和 3.5。<br>觀察：其餘超出 1.5 倍 IQR，或群組商品數不足 ○ 件。</td></tr>
+<tr><td class="n">3.3.6-3</td><td><span class="tag md">中</span></td><td><b>沒有區分偏離方向。</b>監理上，費率偏低和偏高的意義不同：偏低涉及費率適足性和清償能力風險，偏高涉及消費者權益；宣告利率偏高則涉及利差風險。</td><td class="fix">採雙尾判定，並在輸出欄位加上「偏離方向（偏高、偏低）」，處理建議依方向區分。</td></tr>
+<tr><td class="n">3.3.6-4</td><td><span class="tag md">中</span></td><td>「觀察」等級混合了兩種條件：輕微偏離，以及小樣本群組中的明顯偏離。沒有寫最小樣本數。</td><td class="fix">訂出最小群組樣本數。低於門檻的群組只能標為觀察，並在結果裡註明「樣本不足」。</td></tr>
+<tr><td class="n">3.3.6-5</td><td><span class="tag md">中</span></td><td>方法只剩穩健統計，V24 的 GLM 條件調整比較基準不見了（M3）；V24 4.6.4 的誤判原因分析（方法問題或資料問題）也沒有（L3）。</td><td class="fix">兩者都補回。</td></tr>
+</table>
+
+<h3>6.6　3.4 量化驗證指標・表3-4（p.15）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">3.4-1</td><td><span class="tag hi">高</span></td><td><b>V24 的指標初版定義被刪掉了。</b>V24 表4-2 到表4-10 對每一項指標都有初版定義，V1 卻改成<q>各項指標之定義…於研究過程中確定</q>，比 V24 退步，委員也無從審查。</td><td class="fix">把 V24 表4-2 到表4-10 的「指標、初版定義、依據（辦法所列或建議增列）」整合到表3-4，或放進附錄。</td></tr>
+<tr><td class="n">3.4-2</td><td><span class="tag md">中</span></td><td>同一個「誤判率、漏判率」在不同項目意思不一樣。在分類和同類比較，是指「非同類被歸為同類、同類未被歸入」（V24 表4-6）；在規範檢核和 Outlier，是指「異常判定錯誤」。表3-5 只定義了後者。</td><td class="fix">在表3-4 依項目分別寫出誤判、漏判的意思，或在表3-5 加註適用範圍。</td></tr>
+<tr><td class="n">3.4-3</td><td><span class="tag md">中</span></td><td>「整體結果驗證」那一列只寫了四個構面名稱，不是可以計算的指標。</td><td class="fix">補上 V24 的「可追溯比例」和「端到端正確率」。</td></tr>
+<tr><td class="n">3.4-4</td><td><span class="tag md">中</span></td><td>V24 的建議增列指標全部沒有，包括目標一的驗證重點「規範可規則化比例」（M4）。</td><td class="fix">加一欄「建議增列（視需要擇用）」。</td></tr>
+</table>
+
+<h3>6.7　3.5 驗證設計・表3-5（p.16）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">3.5-1</td><td><span class="tag md">中</span></td><td><b>件數自動化率的定義和 V24 表4-9 不同。</b>V1 寫<q>無須人工修正即完成處理</q>，所以經人工確認的也算自動化，這是照 V24 表3-3。但 V24 表4-9 把它定義為<q>全自動完成且無須人工介入</q>，另外把含人工確認的叫「有效自動化率」。V24 本身前後就不一致。</td><td class="fix">採用 V24 表4-9 的拆法：件數自動化率（不需任何人工介入）和有效自動化率（含經人工確認無誤）兩項並列。這比較嚴謹，也和 3.3.7 的四類分類對得上。</td></tr>
+<tr><td class="n">3.5-2</td><td><span class="tag md">中</span></td><td>資料涵蓋率的分母<q>應蒐集之資料項目數</q>要先有一份母體清單，但沒有寫母體從哪裡來。</td><td class="fix">寫明母體來源。例如：以基準日的公會或保發中心商品清單作為現售商品母體，商品清單本身的完整性也要另外說明。</td></tr>
+<tr><td class="n">3.5-3</td><td><span class="tag md">中</span></td><td>漏判率的分母是「標準答案屬異常之件數」。異常很少時分母很小，估計值會很不穩定。</td><td class="fix">加上：<q>正確率、誤判率及漏判率均附 95% 信賴區間（如 Wilson 區間）並揭露分母件數</q>。</td></tr>
+<tr><td class="n">3.5-4</td><td><span class="tag lo">低</span></td><td>誤判率的分母是「判定為異常」，統計上是 FDR（1 − Precision），名稱容易被誤解。V24 也一樣（L8）。</td><td class="fix">說明欄加註<q>即 1 − 精確率（Precision）</q>，不必改名，與 V24 保持一致。</td></tr>
+<tr><td class="n">3.5-5</td><td><span class="tag lo">低</span></td><td>標準答案由一個人判定，沒有覆核機制，也沒有寫意見不一致時怎麼處理。</td><td class="fix">改為雙人獨立判定，意見不一致時由專案主持人裁定，並統計判定者之間的一致率（例如 Cohen's κ）。負責人員對應 V24 第十章的保險資料團隊（L6）。</td></tr>
+<tr><td class="n">3.5-6</td><td><span class="tag lo">低</span></td><td>抽樣方式和樣本數是 V1 自己定的（同 M2）。</td><td class="fix">加上<q>並與保發中心討論確認</q>，同時寫出每一層的最小樣本數原則。</td></tr>
+</table>
+
+<h3>6.8　3.6 可行性判定標準・表3-6（p.17）</h3>
+<table>
+<tr><th>#</th><th>等級</th><th>問題</th><th>建議修正</th></tr>
+<tr><td class="n">3.6-1</td><td><span class="tag hi">高</span></td><td><b>沒有實際驗證過的商品類型，該怎麼分類，沒有規定。</b>V1 採先窄後寬，只實際驗證少數類型，其他類型只在研究報告層評估。但需求說明規定<q>不得僅以概念展示或模擬資料作為可行性判定依據</q>，所以沒驗證過的類型不能判為「目前已驗證可行」。V1 沒有處理這個情況，委員很可能會追問。</td><td class="fix">明訂：沒有實際驗證的商品類型，最多只能判為「經改善後可行」，並寫明改善條件是「完成實際資料驗證」；或依它和已驗證類型的相似程度（規範明確性、資料可得性、可結構化程度）推論。分類表上要標明「實證」或「推論」。</td></tr>
+<tr><td class="n">3.6-2</td><td><span class="tag md">中</span></td><td>判定原則<q>足以支持實際應用</q>、<q>尚未達實際應用所需水準</q>沒有初步量化門檻，屬於循環定義；也沒有寫要和保發中心確認（M2）。</td><td class="fix">附一張「初步判定門檻（草案，與保發中心確認後定案）」。例如：「目前已驗證可行」需數值擷取正確率 ≥ 99%、規範檢核漏判率 ≤ ○%、可追溯比例 = 100%。數值由 11/18 週會內部先擬定。</td></tr>
+<tr><td class="n">3.6-3</td><td><span class="tag md">中</span></td><td>分類的單位不清楚。「各商品類型及應用情境」沒有說明應用情境有哪些。</td><td class="fix">定義成一張矩陣：商品類型 ×（各處理階段、規範檢核、同類比較、Outlier 辨識），每一格各自判定。這和 V24 4.9.1 列的應用情境一致。</td></tr>
+<tr><td class="n">3.6-4</td><td><span class="tag lo">低</span></td><td>判定原則（一）寫<q>主要錯誤類型可透過人工覆核有效控制</q>，這和 3.3.7 的人工介入程度有關聯，但沒有連起來。</td><td class="fix">加註參考 3.3.7 的有效自動化率和人工介入率，作為判斷「可有效控制」的依據。</td></tr>
+</table>
+
+<h3>6.9　重點章節修正摘要</h3>
+<div class="card">
+<ul>
+  <li><b>11/18 週會要決定：</b>T07-a～f（表2-4）、驗證商品類型（2.2-1、2.2-2）、資料基準日的可行性（1.4-4）、Outlier 和可行性的初步門檻草案（3.3.6-2、3.6-2）。</li>
+  <li><b>不用等週會、可以直接改：</b>1.4-1～3、2.7-1～4、3.3.6-1、3-5、3.4-1～4、3.5-1～5、3.6-1、3、4。</li>
+  <li><b>最優先：</b>2.2-1（確保規範符合性檢核一定有實證）、3.6-1（沒驗證過的類型怎麼分類）、3.3.6-1（費率格到商品的判定）、3.4-1（恢復 V24 的指標定義）。</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
