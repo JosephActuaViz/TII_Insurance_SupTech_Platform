@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T01:39:21.111Z",
+  "updatedAt": "2026-12-15T01:43:39.623Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -58,6 +58,23 @@
       "copiedAt": null,
       "completedAt": null,
       "updatedAt": "2026-12-15T01:39:20.808Z"
+    },
+    {
+      "id": "tmxo1efxwfhsn",
+      "no": 4,
+      "name": "壽險欄位設計圖示",
+      "desc": "",
+      "prompt": "把每一個pdf，按照欄位設計，標示欄位數值對應的位置\n先給我一個案例圖片就好\n輸出到一個資料匣\n\n一個壽險就好",
+      "info": "",
+      "fields": "",
+      "format": "",
+      "result": "",
+      "status": "pending",
+      "outputs": [],
+      "createdAt": "2026-12-15T01:42:48.884Z",
+      "copiedAt": null,
+      "completedAt": null,
+      "updatedAt": "2026-12-15T01:43:39.321Z"
     }
   ]
 }
