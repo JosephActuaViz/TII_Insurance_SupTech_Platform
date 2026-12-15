@@ -166,5 +166,6 @@ if __name__ == "__main__":
             print(tii, kind, r2["ok"], "/", r2["total"], "wrong", r2["wrong"], r2["log"][:2], r2["wrong_ex"][:2], r2["missing_ex"][:3])
     p1 = sum(1 for o in out if o["round1"]["ok"] == o["round1"]["total"] and not o["round1"]["wrong"])
     p2 = sum(1 for o in out if o["round2"]["ok"] == o["round2"]["total"] and not o["round2"]["wrong"])
-    print("versions", len(out), "round1 perfect", p1, "round2 perfect", p2)
+    # 註：本程式之引擎已含「足歲」及空白字元修正，故 p1 對應報告之第二輪（公司範本＋引擎修正），p2 對應第三輪（最終）
+    print("versions", len(out), "company templates (report round 2) perfect", p1, "final templates (report round 3) perfect", p2)
     json.dump(out, open("all_results.json", "w"), ensure_ascii=False, indent=0, default=str)
