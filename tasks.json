@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T03:40:15.088Z",
+  "updatedAt": "2026-12-15T03:44:23.931Z",
   "tasks": [
     {
       "id": "tmxlptp4ztjt6",
@@ -192,13 +192,19 @@
       "info": "",
       "fields": "",
       "format": "",
-      "result": "",
-      "status": "awaiting",
-      "outputs": [],
+      "result": "已完成專題報告「POC 法規清單及保險商品法規檢核邏輯架構」（Word，15 頁）及附件 poc-rulebook.xlsx。\n\n1. 法規清單：POC 納入 14 部法規、151 條規則（小額終身壽險 35、利變年金 10、一年期住宅火災保險 106）。核心法規：小額終老保險商品相關規範、利率變動型年金保險示範條款（甲/乙型）與費率相關規範、精算實務處理準則（新臺幣/外幣）、住宅火災及地震基本保險參考條款、財產/人身保險商品審查應注意事項、住宅地震保險危險分散機制實施辦法、保險法、保險商品銷售前程序作業準則、人壽保險單示範條款等。\n2. 規則分流：自動檢核 9、需外部資料 18、待條款資料 89、不列入檢核 35；非自動檢核者均附理由。\n3. 邏輯架構（八層）：法規來源 → 規則庫（原子規則：出處、版本日期、條文、引文、檢核項目；引文須在條文內）→ 規則分流 → 商品分類與適用範圍（類別、甲乙型、幣別、起算日）→ 資料檢核（錯誤/提醒）→ 規則判定（符合/不符合/無法檢核/不適用，無法檢核必附原因，記錄讀取證據）→ 合理性分析（定價基礎費率配適、宣告利率同業中位數離差 k=3）→ 人工審查。\n4. 實例：小額終身壽險 236 版均符合繳費期間≥6年、投保年齡+繳費年期≤90（117 版恰為 90）；利變年金 320 商品、43,771 筆月宣告利率無負數，最低 0.26%，130 商品名稱未載明甲/乙型致規則 77、101 無法檢核；住宅火險 19 版 × 4 規則 = 76 判定：符合 17、不符合 0、無法檢核 51（費率表未揭露 50、缺漏 1）、不適用 8。\n5. 建議：補齊條款資料、要求費率表固定揭露關鍵數值、法規版本管理、依同架構擴充險種。\n\n輸出：outputs/09-poc-regulation-check/\n",
+      "status": "completed",
+      "outputs": [
+        "outputs/09-poc-regulation-check/poc-regulation-check-report.docx",
+        "outputs/09-poc-regulation-check/poc-rulebook.xlsx",
+        "outputs/09-poc-regulation-check/fig-architecture.png",
+        "outputs/09-poc-regulation-check/fig-judge.png",
+        "outputs/09-poc-regulation-check/README.md"
+      ],
       "createdAt": "2026-12-15T03:31:53.078Z",
       "copiedAt": "2026-12-15T03:40:15.088Z",
-      "completedAt": null,
-      "updatedAt": "2026-12-15T03:40:15.088Z"
+      "completedAt": "2026-12-15T03:44:23.931Z",
+      "updatedAt": "2026-12-15T03:44:23.931Z"
     }
   ]
 }
